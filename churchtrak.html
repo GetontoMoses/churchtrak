@@ -1,0 +1,520 @@
+
+<style>
+  body { font-size: 14px; }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--br:#8B1A2F;--bm:#A91F45;--bp:#C2185B;--bl:#FCEEF1;--go:#F5A623;--gl:#FEF3DC;--tx:var(--color-text-primary);--ts:var(--color-text-secondary);--bg:var(--color-background-primary);--bgs:var(--color-background-secondary);--bgt:var(--color-background-tertiary);--bd:var(--color-border-tertiary)}
+.wrap{display:flex;height:100vh;border-radius:0 ;border:none;overflow:hidden;background:var(--bg)}
+.side{width:230px;background:var(--br);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.logo-area{padding:14px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.logo-row{display:flex;align-items:center;gap:8px}
+.lc-wrap{position:relative;width:34px;height:34px;flex-shrink:0}
+.lc1{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--go);top:0;left:9px}
+.lc2{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--bp);top:0;left:19px}
+.lc3{position:absolute;width:19px;height:23px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:var(--go);top:11px;left:3px;transform:rotate(-10deg)}
+.lc4{position:absolute;width:19px;height:23px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:var(--bp);top:11px;left:13px;transform:rotate(10deg);opacity:.82}
+.lc5{position:absolute;width:13px;height:17px;border-radius:50%;background:var(--br);top:15px;left:10px;opacity:.65}
+.lt1{color:#fff;font-size:13px;font-weight:500}
+.lt2{color:rgba(255,255,255,0.5);font-size:10px;margin-top:1px}
+.nl{color:rgba(255,255,255,0.35);font-size:9px;font-weight:500;letter-spacing:.8px;padding:8px 12px 2px;text-transform:uppercase}
+.ni{display:flex;align-items:center;gap:8px;padding: 9px 12px;cursor:pointer;color:rgba(255,255,255,0.68);font-size: 13px;border-left:3px solid transparent;transition:all .12s}
+.ni:hover{background:rgba(255,255,255,0.07);color:#fff}
+.ni.on{background:rgba(255,255,255,0.13);color:#fff;border-left-color:var(--go)}
+.ni i{font-size:14px;width:14px;text-align:center}
+.sfooter{margin-top:auto;padding:10px 12px;border-top:1px solid rgba(255,255,255,0.1);flex-shrink:0}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:var(--bg);border-bottom:0.5px solid var(--bd);padding:0 18px;height:46px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ptitle{font-size:13px;font-weight:500;color:var(--br)}
+.borg{background:var(--bl);color:var(--br);font-size:10px;padding:2px 7px;border-radius:var(--border-radius-md);font-weight:500}
+.tr{display:flex;align-items:center;gap:10px}
+.av{width:28px;height:28px;border-radius:50%;background:var(--bp);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500}
+.nb{position:relative;color:var(--ts);font-size:16px}
+.nd{width:6px;height:6px;background:var(--go);border-radius:50%;position:absolute;top:-1px;right:-1px;border:1px solid var(--bg)}
+.cnt{flex:1;overflow-y:auto;padding:16px 18px;background:var(--bgt)}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.sc{background:var(--bg);border-radius:var(--border-radius-md);padding:11px 13px;border:0.5px solid var(--bd)}
+.sl{font-size:12px;color:var(--ts);margin-bottom:4px}
+.sv{font-size:22px;font-weight:500;color:var(--br)}
+.su{font-size:10px;color:#2d7d46;margin-top:2px}
+.su.dn{color:var(--bp)}
+.si{float:right;font-size:17px;color:var(--bl);margin-top:-1px}
+.card{background:var(--bg);border-radius:var(--border-radius-lg);border:0.5px solid var(--bd);padding:13px}
+.ct{font-size:14px;font-weight:500;color:var(--br);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.mr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--bd)}
+.mr:last-child{border-bottom:none}
+.ma{width:26px;height:26px;border-radius:50%;background:var(--bl);color:var(--br);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;flex-shrink:0}
+.mn{font-size:13px;font-weight:500;color:var(--tx)}
+.ms{font-size:12px;color:var(--ts)}
+.mb{margin-left:auto;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:500}
+.bac{background:#dcfce7;color:#166534}
+.bnw{background:#dbeafe;color:#1d4ed8}
+.bin{background:var(--bgs);color:var(--ts)}
+.bw{margin:6px 0}
+.bl2{display:flex;justify-content:space-between;font-size:10px;color:var(--ts);margin-bottom:2px}
+.bt{background:var(--bgs);border-radius:4px;height:6px;overflow:hidden}
+.bf{height:100%;border-radius:4px;background:var(--br)}
+.bf.pk{background:var(--bp)}
+.bf.gd{background:var(--go)}
+.bf.gr{background:#16a34a}
+.fr{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--bd);font-size:13px}
+.fr:last-child{border-bottom:none}
+.fa{font-weight:500;color:var(--br)}
+.fa.ot{color:var(--bp)}
+.si2{display:flex;gap:4px;padding:6px 0;border-bottom:0.5px solid var(--bd)}
+.si2:last-child{border-bottom:none}
+.stm{font-size:10px;color:var(--ts);min-width:44px}
+.stit{font-size:13px;font-weight:500;color:var(--tx)}
+.ssub{font-size:12px;color:var(--ts)}
+.cc{background:var(--bgs);border-radius:0;border-left:3px solid var(--br);padding:8px 10px;margin-bottom:6px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0}
+.pc{background:var(--bgs);border-radius:var(--border-radius-md);padding:8px 10px;margin-bottom:6px}
+.ptit{font-size:11px;font-weight:500;color:var(--tx);margin-bottom:2px}
+.pmet{font-size:10px;color:var(--ts);margin-bottom:4px}
+.pb{background:var(--bd);border-radius:4px;height:4px;overflow:hidden;margin-bottom:2px}
+.pf{height:100%;border-radius:4px;background:var(--br)}
+.pp{font-size:9px;color:var(--ts)}
+.kbc{background:var(--bgs);border-radius:var(--border-radius-md);padding:8px 10px;margin-bottom:6px;display:flex;gap:8px;align-items:flex-start}
+.kbi{width:28px;height:28px;border-radius:var(--border-radius-md);background:var(--bl);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--br);font-size:13px}
+.kbt{font-size:13px;font-weight:500;color:var(--tx)}
+.kbm{font-size:12px;color:var(--ts);margin-top:1px}
+.sq{background:var(--bgs);border-radius:var(--border-radius-md);padding:9px 11px;margin-bottom:6px}
+.sqt{font-size:11px;font-weight:500;color:var(--tx);margin-bottom:6px}
+.sr2{display:flex;gap:4px}
+.sb{width:24px;height:24px;border-radius:var(--border-radius-md);border:0.5px solid var(--bd);background:var(--bg);font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ts)}
+.sb.on{background:var(--br);color:#fff;border-color:var(--br)}
+.se{display:flex;justify-content:space-between;font-size:9px;color:var(--ts);margin-top:3px}
+.ci{display:flex;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--bd);align-items:flex-start}
+.ci:last-child{border-bottom:none}
+.cic{width:24px;height:24px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kb2{background:var(--bg);border-radius:var(--border-radius-md);padding:10px;border:0.5px solid var(--bd);text-align:center}
+.kn{font-size:18px;font-weight:500;color:var(--br)}
+.kl{font-size:10px;color:var(--ts);margin-top:1px}
+.mc{height:44px;display:flex;align-items:flex-end;gap:2px}
+.bc{flex:1;background:var(--bl);border-radius:2px 2px 0 0}
+.bc:hover{background:var(--br)}
+.bc.rd{background:#f5c4ce}
+.bc.rd:hover{background:var(--bp)}
+.ab{background:var(--gl);border:0.5px solid var(--go);border-radius:var(--border-radius-md);padding:8px 12px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.at{font-size:13px;color:#7a4f00}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ph2{font-size:14px;font-weight:500;color:var(--br)}
+.bp2{background:var(--br);color:#fff;border:none;padding:6px 11px;border-radius:var(--border-radius-md);font-size:11px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.bo2{background:var(--bg);color:var(--br);border:0.5px solid var(--br);padding:6px 11px;border-radius:var(--border-radius-md);font-size:11px;cursor:pointer}
+.bgd{background:var(--go);color:#7a4f00;border:none;padding:6px 11px;border-radius:var(--border-radius-md);font-size:11px;cursor:pointer;font-weight:500}
+.fgp{display:flex;flex-direction:column;gap:2px;margin-bottom:7px}
+.fgl{font-size:10px;color:var(--ts);font-weight:500;text-transform:uppercase;letter-spacing:.3px}
+.fgi{border:0.5px solid var(--bd);border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx);background:var(--bg)}
+.mp{display:inline-flex;align-items:center;gap:3px;background:#dcfce7;color:#166534;font-size:9px;padding:2px 6px;border-radius:10px;font-weight:500}
+.cb{background:var(--bl);border:0.5px solid var(--bd);border-radius:var(--border-radius-md);padding:8px 11px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:500}
+.pb2{background:var(--bl);color:var(--br)}
+.pg{background:#dcfce7;color:#166534}
+.pa{background:var(--gl);color:#7a4f00}
+.pr{background:#fde8e8;color:#991b1b}
+.hidden{display:none}
+.show{display:block}
+.dr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--bd)}
+.dr:last-child{border-bottom:none}
+</style>
+
+<div class="wrap">
+  <div class="side">
+    <div class="logo-area">
+      <div class="logo-row">
+        <div class="lc-wrap"><div class="lc1"></div><div class="lc2"></div><div class="lc3"></div><div class="lc4"></div><div class="lc5"></div></div>
+        <div><div class="lt1">ChurchTrak</div><div class="lt2">Care for Shepherds</div></div>
+      </div>
+    </div>
+    <div style="padding:6px 0">
+      <div class="nl">Main</div>
+      <div class="ni on" onclick="go('dash',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</div>
+      <div class="ni" onclick="go('mem',this)"><i class="ti ti-users" aria-hidden="true"></i> Members</div>
+      <div class="ni" onclick="go('fin',this)"><i class="ti ti-currency-dollar" aria-hidden="true"></i> Finance</div>
+      <div class="ni" onclick="go('com',this)"><i class="ti ti-message-circle" aria-hidden="true"></i> Communication</div>
+      <div class="nl">Pastoral care</div>
+      <div class="ni" onclick="go('wel',this)"><i class="ti ti-heart" aria-hidden="true"></i> Wellness account</div>
+      <div class="ni" onclick="go('cou',this)"><i class="ti ti-stethoscope" aria-hidden="true"></i> Counseling</div>
+      <div class="ni" onclick="go('svc',this)"><i class="ti ti-calendar-event" aria-hidden="true"></i> Service programming</div>
+      <div class="nl">Operations</div>
+      <div class="ni" onclick="go('prj',this)"><i class="ti ti-checklist" aria-hidden="true"></i> Projects</div>
+      <div class="ni" onclick="go('kb',this)"><i class="ti ti-books" aria-hidden="true"></i> Knowledge base</div>
+      <div class="ni" onclick="go('don',this)"><i class="ti ti-heart-handshake" aria-hidden="true"></i> Donors & partners</div>
+      <div class="ni" onclick="go('ana',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i> Analytics</div>
+    </div>
+    <div class="sfooter">
+      <div style="display:flex;align-items:center;gap:7px">
+        <div style="width:26px;height:26px;border-radius:50%;background:var(--bp);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:500">SK</div>
+        <div><div style="color:#fff;font-size:11px;font-weight:500">Rev. S. Kariuki</div><div style="color:rgba(255,255,255,0.45);font-size:9px">Church admin</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="ptitle" id="ttl">Dashboard</span>
+        <span class="borg">Daystar Community Church</span>
+      </div>
+      <div class="tr">
+        <div class="nb"><i class="ti ti-bell" aria-hidden="true"></i><div class="nd"></div></div>
+        <span style="font-size:11px;color:var(--ts)">Rev. Samuel Kariuki</span>
+        <div class="av">SK</div>
+      </div>
+    </div>
+
+    <div class="cnt">
+
+      <!-- DASHBOARD -->
+      <div id="p-dash" class="show">
+        <div class="ab"><i class="ti ti-alert-triangle" style="color:var(--go);font-size:15px" aria-hidden="true"></i><span class="at"><strong>Wellness alert:</strong> Rev. Kariuki has not taken a sabbatical in 8 months. Burnout risk is HIGH — rest recommended within 30 days.</span></div>
+        <div class="sg">
+          <div class="sc"><i class="ti ti-users si" aria-hidden="true"></i><div class="sl">Total members</div><div class="sv">1,247</div><div class="su">↑ 12% this month</div></div>
+          <div class="sc"><i class="ti ti-currency-dollar si" aria-hidden="true"></i><div class="sl">Monthly offerings</div><div class="sv">KES 487K</div><div class="su">↑ 8% vs last month</div></div>
+          <div class="sc"><i class="ti ti-heart si" aria-hidden="true"></i><div class="sl">Wellness fund</div><div class="sv">KES 92K</div><div class="su dn">Ring-fenced account</div></div>
+          <div class="sc"><i class="ti ti-calendar-event si" aria-hidden="true"></i><div class="sl">Sunday attendance</div><div class="sv">94%</div><div class="su">↑ 3pts this quarter</div></div>
+        </div>
+        <div class="c2">
+          <div class="card">
+            <div class="ct"><i class="ti ti-users" aria-hidden="true"></i> Recent members</div>
+            <div class="mr"><div class="ma">GN</div><div><div class="mn">Grace Njoroge</div><div class="ms">Joined 2 days ago · Cell Group A</div></div><span class="mb bnw">New</span></div>
+            <div class="mr"><div class="ma">JM</div><div><div class="mn">James Mwangi</div><div class="ms">Deacon · Finance volunteer</div></div><span class="mb bac">Active</span></div>
+            <div class="mr"><div class="ma">AM</div><div><div class="mn">Aisha Mohamed</div><div class="ms">Worship team · Soprano</div></div><span class="mb bac">Active</span></div>
+            <div class="mr"><div class="ma">DW</div><div><div class="mn">David Waweru</div><div class="ms">Last seen 3 weeks ago</div></div><span class="mb bin">Inactive</span></div>
+          </div>
+          <div class="card">
+            <div class="ct"><i class="ti ti-calendar" aria-hidden="true"></i> This week</div>
+            <div class="si2"><div class="stm">Sun 9AM</div><div><div class="stit">Main service</div><div class="ssub">Sermon: Rev. Kariuki · Worship Team A</div></div></div>
+            <div class="si2"><div class="stm">Tue 6PM</div><div><div class="stit">Cell groups</div><div class="ssub">7 groups across Nairobi</div></div></div>
+            <div class="si2"><div class="stm">Wed 7PM</div><div><div class="stit">Prayer meeting</div><div class="ssub">Intercessory team · Hall B</div></div></div>
+            <div class="si2"><div class="stm">Fri 5PM</div><div><div class="stit">Counseling sessions</div><div class="ssub">3 appointments booked</div></div></div>
+          </div>
+        </div>
+        <div class="c2">
+          <div class="card">
+            <div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i> Monthly giving — 2026</div>
+            <div class="mc"><div class="bc" style="height:55%"></div><div class="bc" style="height:62%"></div><div class="bc" style="height:48%"></div><div class="bc" style="height:70%"></div><div class="bc" style="height:65%"></div><div class="bc" style="height:80%"></div><div class="bc" style="height:75%"></div><div class="bc" style="height:88%"></div><div class="bc" style="height:72%"></div><div class="bc" style="height:91%"></div><div class="bc" style="height:85%"></div><div class="bc" style="height:95%"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--ts);margin-top:2px"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+          </div>
+          <div class="card">
+            <div class="ct"><i class="ti ti-heart" aria-hidden="true"></i> Pastoral burnout index</div>
+            <div class="bw"><div class="bl2"><span>Emotional exhaustion</span><span style="color:var(--bp);font-weight:500">High — 78%</span></div><div class="bt"><div class="bf pk" style="width:78%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Workload pressure</span><span style="color:#d97706;font-weight:500">Medium — 55%</span></div><div class="bt"><div class="bf gd" style="width:55%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Personal accomplishment</span><span style="color:#16a34a;font-weight:500">Good — 72%</span></div><div class="bt"><div class="bf gr" style="width:72%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Rest & recovery</span><span style="color:var(--bp);font-weight:500">Critical — 18%</span></div><div class="bt"><div class="bf pk" style="width:18%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMBERS -->
+      <div id="p-mem" class="hidden">
+        <div class="ph"><span class="ph2">Member management</span><button class="bp2"><i class="ti ti-plus" aria-hidden="true"></i> Add member</button></div>
+        <div class="sg">
+          <div class="sc"><div class="sl">Total members</div><div class="sv">1,247</div><div class="su">↑ 47 this month</div></div>
+          <div class="sc"><div class="sl">Active</div><div class="sv">1,089</div><div class="su">87% of total</div></div>
+          <div class="sc"><div class="sl">Small groups</div><div class="sv">23</div><div class="su">7 cell, 16 ministry</div></div>
+          <div class="sc"><div class="sl">Baptisms YTD</div><div class="sv">34</div><div class="su">↑ 6 vs last year</div></div>
+        </div>
+        <div class="c2">
+          <div class="card">
+            <div class="ct"><i class="ti ti-search" aria-hidden="true"></i> Member directory</div>
+            <div style="margin-bottom:8px"><input class="fgi" style="width:100%" placeholder="Search by name, group or ministry…"></div>
+            <div class="mr"><div class="ma">SK</div><div><div class="mn">Rev. Samuel Kariuki</div><div class="ms">Pastor · Lead minister</div></div><span class="mb bac">Active</span></div>
+            <div class="mr"><div class="ma">GN</div><div><div class="mn">Grace Njoroge</div><div class="ms">Cell Group A · Jan 2026</div></div><span class="mb bnw">New</span></div>
+            <div class="mr"><div class="ma">JM</div><div><div class="mn">James Mwangi</div><div class="ms">Deacon · Finance volunteer</div></div><span class="mb bac">Active</span></div>
+            <div class="mr"><div class="ma">AM</div><div><div class="mn">Aisha Mohamed</div><div class="ms">Worship team · Soprano</div></div><span class="mb bac">Active</span></div>
+            <div class="mr"><div class="ma">PO</div><div><div class="mn">Peter Otieno</div><div class="ms">Youth ministry leader</div></div><span class="mb bac">Active</span></div>
+            <div class="mr"><div class="ma">DW</div><div><div class="mn">Dorothy Wanjiku</div><div class="ms">Last seen 6 weeks ago</div></div><span class="mb bin">Inactive</span></div>
+          </div>
+          <div class="card">
+            <div class="ct"><i class="ti ti-chart-pie" aria-hidden="true"></i> Membership breakdown</div>
+            <div class="bw"><div class="bl2"><span>Adults (18–60)</span><span>648</span></div><div class="bt"><div class="bf" style="width:52%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Youth (13–17)</span><span>287</span></div><div class="bt"><div class="bf pk" style="width:23%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Children (0–12)</span><span>198</span></div><div class="bt"><div class="bf gd" style="width:16%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Senior (60+)</span><span>114</span></div><div class="bt"><div class="bf" style="width:9%;background:var(--ts)"></div></div></div>
+            <div style="margin-top:10px;padding-top:8px;border-top:0.5px solid var(--bd)">
+              <div class="ct" style="margin-bottom:7px"><i class="ti ti-calendar-check" aria-hidden="true"></i> Attendance — last 4 Sundays</div>
+              <div class="bw"><div class="bl2"><span>May 4</span><span>891</span></div><div class="bt"><div class="bf" style="width:71%"></div></div></div>
+              <div class="bw"><div class="bl2"><span>May 11</span><span>934</span></div><div class="bt"><div class="bf" style="width:75%"></div></div></div>
+              <div class="bw"><div class="bl2"><span>May 18</span><span>912</span></div><div class="bt"><div class="bf" style="width:73%"></div></div></div>
+              <div class="bw"><div class="bl2"><span>May 25</span><span>1,071</span></div><div class="bt"><div class="bf" style="width:86%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FINANCE -->
+      <div id="p-fin" class="hidden">
+        <div class="ph"><span class="ph2">Financial management</span><button class="bp2"><i class="ti ti-plus" aria-hidden="true"></i> Record transaction</button></div>
+        <div class="sg">
+          <div class="sc"><div class="sl">Total income — May</div><div class="sv">KES 531K</div><div class="su">↑ 11% vs April</div></div>
+          <div class="sc"><div class="sl">Total expenses</div><div class="sv">KES 312K</div><div class="su dn">Review utilities</div></div>
+          <div class="sc"><div class="sl">Net surplus</div><div class="sv">KES 219K</div><div class="su">Healthy balance</div></div>
+          <div class="sc"><div class="sl">Wellness fund</div><div class="sv">KES 92K</div><div class="su">Ring-fenced account</div></div>
+        </div>
+        <div class="c2">
+          <div class="card">
+            <div class="ct"><i class="ti ti-list" aria-hidden="true"></i> Recent transactions</div>
+            <div class="fr"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Sunday tithes — May 25</div><div style="font-size:10px;color:var(--ts)">M-Pesa + Cash <span class="mp"><i class="ti ti-device-mobile" aria-hidden="true"></i> M-Pesa</span></div></div><span class="fa">+ KES 218,400</span></div>
+            <div class="fr"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Utility bills — church hall</div><div style="font-size:10px;color:var(--ts)">KPLC + Water · May 2026</div></div><span class="fa ot">- KES 28,000</span></div>
+            <div class="fr"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Donor transfer — ACK Foundation</div><div style="font-size:10px;color:var(--ts)">Bank transfer · Partnership grant</div></div><span class="fa">+ KES 150,000</span></div>
+            <div class="fr"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Wellness fund deposit</div><div style="font-size:10px;color:var(--ts)">Monthly contribution</div></div><span class="fa">+ KES 45,000</span></div>
+            <div class="fr"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Community outreach — Kibera</div><div style="font-size:10px;color:var(--ts)">Project disbursement</div></div><span class="fa ot">- KES 67,000</span></div>
+          </div>
+          <div class="card">
+            <div class="ct"><i class="ti ti-chart-donut" aria-hidden="true"></i> Budget utilisation — May</div>
+            <div class="bw"><div class="bl2"><span>Salaries & stipends</span><span>72%</span></div><div class="bt"><div class="bf" style="width:72%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Utilities & premises</span><span>45%</span></div><div class="bt"><div class="bf pk" style="width:45%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Outreach & missions</span><span>88%</span></div><div class="bt"><div class="bf gr" style="width:88%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Wellness fund</span><span>61%</span></div><div class="bt"><div class="bf gd" style="width:61%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Admin & operations</span><span>33%</span></div><div class="bt"><div class="bf" style="width:33%;background:var(--ts)"></div></div></div>
+            <div style="margin-top:8px;padding:8px;background:#f0fdf4;border-radius:var(--border-radius-md);border-left:3px solid #16a34a">
+              <div style="font-size:11px;font-weight:500;color:#166534">M-Pesa integration active</div>
+              <div style="font-size:10px;color:var(--ts);margin-top:1px">KES 218,400 received via Daraja API · Auto-reconciled</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMUNICATION -->
+      <div id="p-com" class="hidden">
+        <div class="ph"><span class="ph2">Communication centre</span><button class="bp2"><i class="ti ti-send" aria-hidden="true"></i> New broadcast</button></div>
+        <div class="c3">
+          <div class="sc"><div class="sl">SMS sent — May</div><div class="sv">3,421</div><div class="su">94% delivered</div></div>
+          <div class="sc"><div class="sl">Emails sent</div><div class="sv">1,892</div><div class="su">78% open rate</div></div>
+          <div class="sc"><div class="sl">WhatsApp messages</div><div class="sv">847</div><div class="su">99% delivered</div></div>
+        </div>
+        <div class="c2">
+          <div class="card">
+            <div class="ct"><i class="ti ti-history" aria-hidden="true"></i> Recent broadcasts</div>
+            <div class="ci"><div class="cic" style="background:#dcfce7;color:#166534"><i class="ti ti-message" aria-hidden="true"></i></div><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Sunday service reminder</div><div style="font-size:10px;color:var(--ts)">SMS · 1,247 recipients · 96% delivered · May 24</div></div></div>
+            <div class="ci"><div class="cic" style="background:#dbeafe;color:#1d4ed8"><i class="ti ti-mail" aria-hidden="true"></i></div><div><div style="font-size:11px;font-weight:500;color:var(--tx)">May newsletter — ministry updates</div><div style="font-size:10px;color:var(--ts)">Email · 834 recipients · 80% open rate · May 20</div></div></div>
+            <div class="ci"><div class="cic" style="background:#d1fae5;color:#065f46"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Prayer request — Mwangi family</div><div style="font-size:10px;color:var(--ts)">WhatsApp · Cell group leaders · May 23</div></div></div>
+            <div class="ci"><div class="cic" style="background:var(--gl);color:#7a4f00"><i class="ti ti-bell" aria-hidden="true"></i></div><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Youth camp registration open</div><div style="font-size:10px;color:var(--ts)">Push · Youth (13–25) · May 22</div></div></div>
+            <div class="ci"><div class="cic" style="background:var(--bl);color:var(--br)"><i class="ti ti-receipt" aria-hidden="true"></i></div><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Tithe acknowledgement</div><div style="font-size:10px;color:var(--ts)">SMS · Auto-sent after M-Pesa receipt · May 25</div></div></div>
+          </div>
+          <div class="card">
+            <div class="ct"><i class="ti ti-send" aria-hidden="true"></i> New broadcast</div>
+            <div style="margin-bottom:8px"><div class="fgl" style="margin-bottom:4px">Channel</div><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="pill pb2" style="cursor:pointer"><i class="ti ti-message" aria-hidden="true"></i> SMS</span><span class="pill" style="background:#dbeafe;color:#1d4ed8;cursor:pointer"><i class="ti ti-mail" aria-hidden="true"></i> Email</span><span class="pill" style="background:#d1fae5;color:#065f46;cursor:pointer"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="pill" style="background:var(--bgs);color:var(--ts);cursor:pointer"><i class="ti ti-bell" aria-hidden="true"></i> Push</span></div></div>
+            <div class="fgp"><div class="fgl">Audience</div><select class="fgi"><option>All members (1,247)</option><option>Cell group leaders (23)</option><option>Youth (287)</option><option>Finance volunteers</option></select></div>
+            <div class="fgp"><div class="fgl">Message</div><textarea class="fgi" rows="4" placeholder="Type your message…" style="resize:none;width:100%"></textarea></div>
+            <div style="display:flex;gap:6px"><button class="bp2" style="flex:1;justify-content:center"><i class="ti ti-send" aria-hidden="true"></i> Send now</button><button class="bo2"><i class="ti ti-clock" aria-hidden="true"></i> Schedule</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WELLNESS -->
+      <div id="p-wel" class="hidden">
+        <div class="ph"><span class="ph2">Pastoral wellness account</span><button class="bgd"><i class="ti ti-file-plus" aria-hidden="true"></i> Submit wellness request</button></div>
+        <div class="ab"><i class="ti ti-alert-triangle" style="color:var(--go);font-size:15px" aria-hidden="true"></i><span class="at"><strong>Burnout risk — HIGH:</strong> Rev. Kariuki scores 78/100 on emotional exhaustion. Sabbatical scheduling recommended within 30 days.</span></div>
+        <div class="c3">
+          <div class="sc"><div class="sl">Wellness fund balance</div><div class="sv">KES 92,400</div><div class="su">↑ KES 45K deposited May</div></div>
+          <div class="sc"><div class="sl">Sabbaticals taken — 2026</div><div class="sv">0 / 2</div><div class="su dn">0 taken — overdue</div></div>
+          <div class="sc"><div class="sl">Last burnout score</div><div class="sv">68 / 100</div><div class="su dn">Moderate–high risk</div></div>
+        </div>
+        <div class="c2">
+          <div class="card">
+            <div class="ct"><i class="ti ti-clipboard-check" aria-hidden="true"></i> Burnout assessment survey</div>
+            <div style="font-size:10px;color:var(--ts);margin-bottom:8px">Pastoral adaptation of the Maslach Burnout Inventory</div>
+            <div class="sq"><div class="sqt">1. How often do you feel emotionally drained by your ministry work?</div><div class="sr2" id="q1"><div class="sb" onclick="qs('q1',0)">0</div><div class="sb on" onclick="qs('q1',1)">1</div><div class="sb" onclick="qs('q1',2)">2</div><div class="sb" onclick="qs('q1',3)">3</div><div class="sb" onclick="qs('q1',4)">4</div><div class="sb" onclick="qs('q1',5)">5</div></div><div class="se"><span>Never</span><span>Every day</span></div></div>
+            <div class="sq"><div class="sqt">2. Does your ministry feel meaningfully impactful?</div><div class="sr2" id="q2"><div class="sb" onclick="qs('q2',0)">0</div><div class="sb" onclick="qs('q2',1)">1</div><div class="sb" onclick="qs('q2',2)">2</div><div class="sb on" onclick="qs('q2',3)">3</div><div class="sb" onclick="qs('q2',4)">4</div><div class="sb" onclick="qs('q2',5)">5</div></div><div class="se"><span>Not at all</span><span>Deeply meaningful</span></div></div>
+            <div class="sq"><div class="sqt">3. How adequate is your current rest and recovery time?</div><div class="sr2" id="q3"><div class="sb on" onclick="qs('q3',0)">0</div><div class="sb" onclick="qs('q3',1)">1</div><div class="sb" onclick="qs('q3',2)">2</div><div class="sb" onclick="qs('q3',3)">3</div><div class="sb" onclick="qs('q3',4)">4</div><div class="sb" onclick="qs('q3',5)">5</div></div><div class="se"><span>Completely inadequate</span><span>Fully adequate</span></div></div>
+            <button class="bp2" style="width:100%;justify-content:center;margin-top:4px"><i class="ti ti-send" aria-hidden="true"></i> Submit assessment</button>
+          </div>
+          <div class="card">
+            <div class="ct"><i class="ti ti-beach" aria-hidden="true"></i> Sabbatical scheduling</div>
+            <div style="background:#f0fdf4;border-radius:0;border-left:3px solid #16a34a;padding:8px 10px;margin-bottom:8px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0"><div style="font-size:11px;font-weight:500;color:#166534">Recommended: 2-week sabbatical — June 2026</div><div style="font-size:10px;color:var(--ts);margin-top:1px">Based on 8-month gap since last rest period</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px"><div class="fgp"><div class="fgl">Start date</div><input type="date" class="fgi" value="2026-06-15"></div><div class="fgp"><div class="fgl">End date</div><input type="date" class="fgi" value="2026-06-29"></div></div>
+            <div class="fgp"><div class="fgl">Cover pastor</div><select class="fgi"><option>Rev. Mwangi Njoroge</option><option>Pastor Grace Wambui</option></select></div>
+            <div style="margin-top:8px;padding-top:8px;border-top:0.5px solid var(--bd)">
+              <div class="ct" style="margin-bottom:6px"><i class="ti ti-receipt" aria-hidden="true"></i> Wellness fund usage</div>
+              <div class="fr"><span style="font-size:11px;color:var(--ts)">June retreat booking</span><span class="fa ot">- KES 38,000</span></div>
+              <div class="fr"><span style="font-size:11px;color:var(--ts)">Travel allowance</span><span class="fa ot">- KES 12,000</span></div>
+              <div class="fr"><span style="font-size:11px;color:var(--ts)">Remaining balance</span><span class="fa">KES 42,400</span></div>
+            </div>
+            <button class="bgd" style="width:100%;justify-content:center;margin-top:8px"><i class="ti ti-calendar-plus" aria-hidden="true"></i> Request sabbatical approval</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COUNSELING -->
+      <div id="p-cou" class="hidden">
+        <div class="ph"><span class="ph2">Pastoral counseling</span><button class="bp2"><i class="ti ti-plus" aria-hidden="true"></i> Book session</button></div>
+        <div style="background:var(--bl);border:0.5px solid var(--bd);border-radius:0;border-left:3px solid var(--br);padding:8px 12px;margin-bottom:12px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;display:flex;align-items:center;gap:8px"><i class="ti ti-lock" style="color:var(--br);font-size:14px" aria-hidden="true"></i><span style="font-size:11px;color:var(--br)"><strong>Confidential:</strong> Records restricted to assigned counselor and senior pastor only. All access is audit-logged per KDPA 2019.</span></div>
+        <div class="c2">
+          <div class="card">
+            <div class="ct"><i class="ti ti-calendar-time" aria-hidden="true"></i> Upcoming sessions</div>
+            <div class="cc"><div style="font-size:11px;font-weight:500;color:var(--tx)">— Name withheld —</div><div style="font-size:10px;color:var(--ts);margin-top:1px">Fri May 30 · 10:00 AM · Grief & bereavement<br>Counselor: Sis. Mary Achieng</div><span style="float:right"><span class="pill pb2">Confirmed</span></span></div>
+            <div class="cc"><div style="font-size:11px;font-weight:500;color:var(--tx)">— Name withheld —</div><div style="font-size:10px;color:var(--ts);margin-top:1px">Fri May 30 · 2:00 PM · Marital counseling<br>Counselor: Rev. Kariuki</div><span style="float:right"><span class="pill pa">Pending</span></span></div>
+            <div class="cc" style="border-left-color:var(--bp)"><div style="font-size:11px;font-weight:500;color:var(--tx)">— Name withheld —</div><div style="font-size:10px;color:var(--ts);margin-top:1px">Mon Jun 2 · 11:00 AM · Crisis support<br>Counselor: Bro. Daniel Mwenda</div><span style="float:right"><span class="pill pr">Urgent</span></span></div>
+          </div>
+          <div class="card">
+            <div class="ct"><i class="ti ti-chart-pie" aria-hidden="true"></i> Session overview — May</div>
+            <div class="bw"><div class="bl2"><span>Marital</span><span>12 sessions</span></div><div class="bt"><div class="bf" style="width:60%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Grief & bereavement</span><span>8 sessions</span></div><div class="bt"><div class="bf pk" style="width:40%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Youth & family</span><span>9 sessions</span></div><div class="bt"><div class="bf gd" style="width:45%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Financial stress</span><span>6 sessions</span></div><div class="bt"><div class="bf gr" style="width:30%"></div></div></div>
+            <div class="bw"><div class="bl2"><span>Crisis / urgent</span><span>3 sessions</span></div><div class="bt"><div class="bf pk" style="width:15%"></div></div></div>
+            <div style="margin-top:8px;font-size:10px;color:var(--ts);padding:7px;background:var(--bgs);border-radius:var(--border-radius-md)"><i class="ti ti-shield-lock" style="color:var(--br)" aria-hidden="true"></i> All notes encrypted at rest. Follow-up reminders auto-sent 48hrs post-session.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICE -->
+      <div id="p-svc" class="hidden">
+        <div class="ph"><span class="ph2">Church service programming</span><button class="bp2"><i class="ti ti-plus" aria-hidden="true"></i> Plan service</button></div>
+        <div class="c2">
+          <div class="card">
+            <div class="ct"><i class="ti ti-calendar-event" aria-hidden="true"></i> Sunday June 1 — main service</div>
+            <div class="si2"><div class="stm">8:45 AM</div><div><div class="stit">Worship set</div><div class="ssub">Worship Team A · Aisha Mohamed (lead) · 4 songs</div></div></div>
+            <div class="si2"><div class="stm">9:20 AM</div><div><div class="stit">Announcements & offering</div><div class="ssub">Dea. James Mwangi · M-Pesa Till #1234</div></div></div>
+            <div class="si2"><div class="stm">9:35 AM</div><div><div class="stit">Scripture reading</div><div class="ssub">Psalm 23 · Reader: Sister Grace Njoroge</div></div></div>
+            <div class="si2"><div class="stm">9:45 AM</div><div><div class="stit">Sermon</div><div class="ssub">"Shepherds who rest" · Rev. Samuel Kariuki</div></div></div>
+            <div class="si2"><div class="stm">10:40 AM</div><div><div class="stit">Closing prayer & benediction</div><div class="ssub">Rev. Kariuki · Livestream ends</div></div></div>
+          </div>
+          <div class="card">
+            <div class="ct"><i class="ti ti-users-group" aria-hidden="true"></i> Duty roster — June 1</div>
+            <div class="mr"><div class="ma" style="background:#dcfce7;color:#166534">AM</div><div><div class="mn">Aisha Mohamed</div><div class="ms">Worship lead</div></div><span class="mb bac">Confirmed</span></div>
+            <div class="mr"><div class="ma" style="background:#dbeafe;color:#1d4ed8">JM</div><div><div class="mn">James Mwangi</div><div class="ms">Offering coordinator</div></div><span class="mb bac">Confirmed</span></div>
+            <div class="mr"><div class="ma" style="background:var(--gl);color:#7a4f00">PO</div><div><div class="mn">Peter Otieno</div><div class="ms">Sound & livestream</div></div><span class="mb bnw">Pending</span></div>
+            <div class="mr"><div class="ma" style="background:var(--bl);color:var(--br)">RN</div><div><div class="mn">Ruth Njoroge</div><div class="ms">Children's church</div></div><span class="mb bac">Confirmed</span></div>
+            <div style="margin-top:8px;padding:7px;background:var(--bgs);border-radius:var(--border-radius-md);font-size:10px;color:var(--ts)"><i class="ti ti-send" style="color:var(--br)" aria-hidden="true"></i> Service reminders auto-sent to all volunteers — Sunday 7AM SMS scheduled</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div id="p-prj" class="hidden">
+        <div class="ph"><span class="ph2">Project management</span><button class="bp2"><i class="ti ti-plus" aria-hidden="true"></i> New project</button></div>
+        <div class="c3">
+          <div class="sc"><div class="sl">Active projects</div><div class="sv">7</div><div class="su">3 on track · 4 need attention</div></div>
+          <div class="sc"><div class="sl">Tasks completed</div><div class="sv">84%</div><div class="su">↑ 6% this month</div></div>
+          <div class="sc"><div class="sl">Budget utilised</div><div class="sv">KES 411K</div><div class="su">of KES 620K allocated</div></div>
+        </div>
+        <div class="c2">
+          <div class="card">
+            <div class="ct"><i class="ti ti-checklist" aria-hidden="true"></i> Active projects</div>
+            <div class="pc"><div class="ptit">Kibera community outreach — phase 2</div><div class="pmet">Lead: Dea. Mwangi · Due: Jun 30 · 8 tasks</div><div class="pb"><div class="pf" style="width:72%"></div></div><div class="pp">72% complete</div></div>
+            <div class="pc"><div class="ptit">Sanctuary renovation fund</div><div class="pmet">Lead: Sis. Kamau · Due: Aug 15 · 12 tasks</div><div class="pb"><div class="pf" style="width:38%;background:var(--go)"></div></div><div class="pp">38% complete — behind schedule</div></div>
+            <div class="pc"><div class="ptit">Youth camp 2026 — Naivasha</div><div class="pmet">Lead: Bro. Otieno · Due: Jul 5 · 6 tasks</div><div class="pb"><div class="pf" style="width:90%;background:#16a34a"></div></div><div class="pp">90% complete — on track</div></div>
+            <div class="pc"><div class="ptit">Pastoral wellness retreat planning</div><div class="pmet">Lead: Admin office · Due: Jun 15 · 5 tasks</div><div class="pb"><div class="pf" style="width:55%;background:var(--bp)"></div></div><div class="pp">55% complete</div></div>
+          </div>
+          <div class="card">
+            <div class="ct"><i class="ti ti-list-check" aria-hidden="true"></i> Task board — Kibera project</div>
+            <div style="font-size:9px;font-weight:500;color:var(--ts);margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px">To do</div>
+            <div style="background:var(--bgs);border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx);margin-bottom:3px">Procure food supplies for 300 families</div>
+            <div style="background:var(--bgs);border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx);margin-bottom:7px">Coordinate volunteer transport</div>
+            <div style="font-size:9px;font-weight:500;color:var(--bp);margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px">In progress</div>
+            <div style="background:var(--bl);border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx);margin-bottom:7px">Medical camp — Kenyatta Hospital coordination</div>
+            <div style="font-size:9px;font-weight:500;color:#16a34a;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px">Done</div>
+            <div style="background:#dcfce7;border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx);margin-bottom:3px">Community needs assessment ✓</div>
+            <div style="background:#dcfce7;border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx);margin-bottom:3px">Budget approval from finance committee ✓</div>
+            <div style="background:#dcfce7;border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx)">MOU signed — World Vision Kenya ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KNOWLEDGE BASE -->
+      <div id="p-kb" class="hidden">
+        <div class="ph"><span class="ph2">Knowledge base</span><button class="bo2"><i class="ti ti-search" aria-hidden="true"></i> Search resources</button></div>
+        <div class="c3">
+          <div class="sc"><div class="sl">Total resources</div><div class="sv">234</div><div class="su">12 added this month</div></div>
+          <div class="sc"><div class="sl">Video courses</div><div class="sv">18</div><div class="su">3 in progress</div></div>
+          <div class="sc"><div class="sl">Downloads — May</div><div class="sv">1,092</div><div class="su">↑ 24% vs April</div></div>
+        </div>
+        <div class="c2">
+          <div class="card">
+            <div class="ct"><i class="ti ti-flame" style="color:var(--bp)" aria-hidden="true"></i> Burnout prevention</div>
+            <div class="kbc"><div class="kbi"><i class="ti ti-file-text" aria-hidden="true"></i></div><div><div class="kbt">Understanding burnout — pastoral MBI guide</div><div class="kbm">Article · 8 min · Care for Shepherds</div></div></div>
+            <div class="kbc"><div class="kbi" style="background:var(--gl);color:#7a4f00"><i class="ti ti-player-play" aria-hidden="true"></i></div><div><div class="kbt">Rest as ministry practice — video series (4 parts)</div><div class="kbm">Video · 2h 14min · Leadership development</div></div></div>
+            <div class="kbc"><div class="kbi" style="background:#dcfce7;color:#166534"><i class="ti ti-download" aria-hidden="true"></i></div><div><div class="kbt">Pastoral wellness planning toolkit 2026</div><div class="kbm">PDF · 42 pages · Downloadable</div></div></div>
+            <div class="kbc"><div class="kbi" style="background:#fde8e8;color:#991b1b"><i class="ti ti-alert-circle" aria-hidden="true"></i></div><div><div class="kbt">Recognising crisis burnout — when to seek help</div><div class="kbm">Guide · Counseling dept · Updated Mar 2026</div></div></div>
+          </div>
+          <div class="card">
+            <div class="ct"><i class="ti ti-book" aria-hidden="true"></i> Leadership development</div>
+            <div class="kbc"><div class="kbi" style="background:#f3e8ff;color:#7c3aed"><i class="ti ti-certificate" aria-hidden="true"></i></div><div><div class="kbt">Church administration fundamentals — certificate</div><div class="kbm">Course · 6 modules · Self-paced · 147 enrolled</div></div></div>
+            <div class="kbc"><div class="kbi"><i class="ti ti-file-text" aria-hidden="true"></i></div><div><div class="kbt">Financial accountability for church leaders</div><div class="kbm">Article · 12 min · Finance department</div></div></div>
+            <div class="kbc"><div class="kbi" style="background:var(--gl);color:#7a4f00"><i class="ti ti-player-play" aria-hidden="true"></i></div><div><div class="kbt">Counseling skills for pastoral ministry</div><div class="kbm">Video · 55 min · Counseling guide series</div></div></div>
+            <div class="kbc"><div class="kbi" style="background:#dcfce7;color:#166534"><i class="ti ti-download" aria-hidden="true"></i></div><div><div class="kbt">Sabbatical planning guide for African pastors</div><div class="kbm">PDF · 18 pages · Care for Shepherds · Free</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DONORS -->
+      <div id="p-don" class="hidden">
+        <div class="ph"><span class="ph2">Donors & partners</span><button class="bp2"><i class="ti ti-plus" aria-hidden="true"></i> Add donor</button></div>
+        <div class="sg">
+          <div class="sc"><div class="sl">Total donors</div><div class="sv">87</div><div class="su">12 recurring donors</div></div>
+          <div class="sc"><div class="sl">Total raised — 2026</div><div class="sv">KES 1.2M</div><div class="su">↑ 18% vs 2025</div></div>
+          <div class="sc"><div class="sl">Active campaigns</div><div class="sv">3</div><div class="su">Sanctuary, Wellness, Outreach</div></div>
+          <div class="sc"><div class="sl">Partnership MoUs</div><div class="sv">5</div><div class="su">World Vision, ACK + 3</div></div>
+        </div>
+        <div class="c2">
+          <div class="card">
+            <div class="ct"><i class="ti ti-heart-handshake" aria-hidden="true"></i> Top donors — 2026</div>
+            <div class="dr"><div class="ma" style="background:var(--bl);color:var(--br)">AF</div><div style="flex:1"><div class="mn">ACK Foundation</div><div class="ms">Institutional partner · Recurring</div></div><span style="font-weight:500;color:var(--br);font-size:11px">KES 450,000</span></div>
+            <div class="dr"><div class="ma" style="background:#dcfce7;color:#166534">WV</div><div style="flex:1"><div class="mn">World Vision Kenya</div><div class="ms">NGO partner · Project-based</div></div><span style="font-weight:500;color:var(--br);font-size:11px">KES 280,000</span></div>
+            <div class="dr"><div class="ma">JK</div><div style="flex:1"><div class="mn">James Kamau</div><div class="ms">Individual · Monthly pledge</div></div><span style="font-weight:500;color:var(--br);font-size:11px">KES 120,000</span></div>
+            <div class="dr"><div class="ma" style="background:var(--gl);color:#7a4f00">DU</div><div style="flex:1"><div class="mn">Daystar University — DRICE</div><div class="ms">Academic partner · Innovation grant</div></div><span style="font-weight:500;color:var(--br);font-size:11px">KES 250,000</span></div>
+            <div class="dr"><div class="ma" style="background:var(--bl);color:var(--bp)">SN</div><div style="flex:1"><div class="mn">Sarah Njuguna</div><div class="ms">Individual · One-off gift</div></div><span style="font-weight:500;color:var(--br);font-size:11px">KES 85,000</span></div>
+          </div>
+          <div class="card">
+            <div class="ct"><i class="ti ti-target" aria-hidden="true"></i> Campaign progress</div>
+            <div class="pc"><div class="ptit">Sanctuary renovation fund</div><div class="pmet">Target: KES 800K · Raised: KES 412K</div><div class="pb"><div class="pf" style="width:52%"></div></div><div class="pp">52% · Deadline Aug 2026</div></div>
+            <div class="pc"><div class="ptit">Pastoral wellness endowment</div><div class="pmet">Target: KES 500K · Raised: KES 387K</div><div class="pb"><div class="pf" style="width:77%;background:#16a34a"></div></div><div class="pp">77% — nearly there!</div></div>
+            <div class="pc"><div class="ptit">Kibera outreach phase 2</div><div class="pmet">Target: KES 200K · Raised: KES 198K</div><div class="pb"><div class="pf" style="width:99%;background:#16a34a"></div></div><div class="pp">99% — essentially fully funded ✓</div></div>
+            <div style="margin-top:8px;padding:7px;background:#f0fdf4;border-radius:var(--border-radius-md);font-size:10px;color:#166534"><i class="ti ti-credit-card" aria-hidden="true"></i> Online donation portal active · M-Pesa Paybill #098765 · Receipts auto-generated</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div id="p-ana" class="hidden">
+        <div class="ph"><span class="ph2">Analytics & reporting</span><button class="bp2"><i class="ti ti-download" aria-hidden="true"></i> Export report</button></div>
+        <div class="kpi">
+          <div class="kb2"><div class="kn">1,247</div><div class="kl">Total members</div><div style="font-size:10px;color:#16a34a">↑ 12% MoM</div></div>
+          <div class="kb2"><div class="kn">94%</div><div class="kl">Avg. attendance</div><div style="font-size:10px;color:#16a34a">↑ 3pts this quarter</div></div>
+          <div class="kb2"><div class="kn">KES 1.2M</div><div class="kl">YTD giving</div><div style="font-size:10px;color:#16a34a">↑ 18% vs 2025</div></div>
+          <div class="kb2"><div class="kn">68/100</div><div class="kl">Pastoral health score</div><div style="font-size:10px;color:var(--bp)">↓ Needs attention</div></div>
+          <div class="kb2"><div class="kn">38</div><div class="kl">Counseling sessions — May</div><div style="font-size:10px;color:#16a34a">↑ 9 vs April</div></div>
+          <div class="kb2"><div class="kn">84%</div><div class="kl">Project completion</div><div style="font-size:10px;color:#16a34a">↑ 6pts this month</div></div>
+        </div>
+        <div class="c2">
+          <div class="card">
+            <div class="ct"><i class="ti ti-trending-up" aria-hidden="true"></i> Membership growth — 2026</div>
+            <div class="mc" style="height:52px"><div class="bc" style="height:60%"></div><div class="bc" style="height:65%"></div><div class="bc" style="height:68%"></div><div class="bc" style="height:72%"></div><div class="bc" style="height:78%"></div><div class="bc" style="height:83%"></div><div class="bc" style="height:80%"></div><div class="bc" style="height:88%"></div><div class="bc" style="height:85%"></div><div class="bc" style="height:92%"></div><div class="bc" style="height:96%"></div><div class="bc" style="height:100%"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--ts);margin-top:2px;margin-bottom:10px"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+            <div class="ct" style="margin-bottom:6px"><i class="ti ti-heart" style="color:var(--bp)" aria-hidden="true"></i> Burnout risk trend</div>
+            <div class="mc"><div class="bc rd" style="height:35%"></div><div class="bc rd" style="height:42%"></div><div class="bc rd" style="height:50%"></div><div class="bc rd" style="height:55%"></div><div class="bc rd" style="height:60%"></div><div class="bc rd" style="height:67%"></div><div class="bc rd" style="height:64%"></div><div class="bc rd" style="height:71%"></div><div class="bc rd" style="height:68%"></div><div class="bc rd" style="height:74%"></div><div class="bc rd" style="height:70%"></div><div class="bc rd" style="height:78%"></div></div>
+            <div style="font-size:10px;color:var(--bp);margin-top:3px"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Burnout risk trending upward — sabbatical intervention recommended</div>
+          </div>
+          <div class="card">
+            <div class="ct"><i class="ti ti-file-analytics" aria-hidden="true"></i> Report export centre</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div class="cb"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Financial report — May 2026</div><div style="font-size:10px;color:var(--ts)">PDF + Excel · Transactions, budget, M-Pesa</div></div><button class="bo2" style="font-size:10px;padding:4px 8px"><i class="ti ti-download" aria-hidden="true"></i> Export</button></div>
+              <div class="cb"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Membership & attendance report</div><div style="font-size:10px;color:var(--ts)">PDF · Member growth, attendance trends</div></div><button class="bo2" style="font-size:10px;padding:4px 8px"><i class="ti ti-download" aria-hidden="true"></i> Export</button></div>
+              <div class="cb"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Pastoral wellness report — Q2 2026</div><div style="font-size:10px;color:var(--ts)">Confidential PDF · Burnout index, fund usage</div></div><button class="bo2" style="font-size:10px;padding:4px 8px"><i class="ti ti-download" aria-hidden="true"></i> Export</button></div>
+              <div class="cb"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Donor & campaign analytics</div><div style="font-size:10px;color:var(--ts)">Excel · Donor records, campaign progress</div></div><button class="bo2" style="font-size:10px;padding:4px 8px"><i class="ti ti-download" aria-hidden="true"></i> Export</button></div>
+              <div class="cb"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Project progress report</div><div style="font-size:10px;color:var(--ts)">PDF · All active projects, milestones, budget</div></div><button class="bo2" style="font-size:10px;padding:4px 8px"><i class="ti ti-download" aria-hidden="true"></i> Export</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const titles={dash:'Dashboard',mem:'Member management',fin:'Financial management',com:'Communication centre',wel:'Pastoral wellness account',cou:'Pastoral counseling',svc:'Service programming',prj:'Project management',kb:'Knowledge base',don:'Donors & partners',ana:'Analytics & reporting'};
+function go(id,el){
+  document.querySelectorAll('[id^="p-"]').forEach(p=>{p.className='hidden'});
+  document.getElementById('p-'+id).className='show';
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('ttl').textContent=titles[id];
+}
+function qs(qid,val){
+  document.getElementById(qid).querySelectorAll('.sb').forEach((b,i)=>b.classList.toggle('on',i===val));
+}
+</script>
