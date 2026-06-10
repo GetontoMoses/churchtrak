@@ -1,520 +1,3724 @@
-
-<style>
-  body { font-size: 14px; }
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--br:#8B1A2F;--bm:#A91F45;--bp:#C2185B;--bl:#FCEEF1;--go:#F5A623;--gl:#FEF3DC;--tx:var(--color-text-primary);--ts:var(--color-text-secondary);--bg:var(--color-background-primary);--bgs:var(--color-background-secondary);--bgt:var(--color-background-tertiary);--bd:var(--color-border-tertiary)}
-.wrap{display:flex;height:100vh;border-radius:0 ;border:none;overflow:hidden;background:var(--bg)}
-.side{width:230px;background:var(--br);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
-.logo-area{padding:14px;border-bottom:1px solid rgba(255,255,255,0.1)}
-.logo-row{display:flex;align-items:center;gap:8px}
-.lc-wrap{position:relative;width:34px;height:34px;flex-shrink:0}
-.lc1{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--go);top:0;left:9px}
-.lc2{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--bp);top:0;left:19px}
-.lc3{position:absolute;width:19px;height:23px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:var(--go);top:11px;left:3px;transform:rotate(-10deg)}
-.lc4{position:absolute;width:19px;height:23px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:var(--bp);top:11px;left:13px;transform:rotate(10deg);opacity:.82}
-.lc5{position:absolute;width:13px;height:17px;border-radius:50%;background:var(--br);top:15px;left:10px;opacity:.65}
-.lt1{color:#fff;font-size:13px;font-weight:500}
-.lt2{color:rgba(255,255,255,0.5);font-size:10px;margin-top:1px}
-.nl{color:rgba(255,255,255,0.35);font-size:9px;font-weight:500;letter-spacing:.8px;padding:8px 12px 2px;text-transform:uppercase}
-.ni{display:flex;align-items:center;gap:8px;padding: 9px 12px;cursor:pointer;color:rgba(255,255,255,0.68);font-size: 13px;border-left:3px solid transparent;transition:all .12s}
-.ni:hover{background:rgba(255,255,255,0.07);color:#fff}
-.ni.on{background:rgba(255,255,255,0.13);color:#fff;border-left-color:var(--go)}
-.ni i{font-size:14px;width:14px;text-align:center}
-.sfooter{margin-top:auto;padding:10px 12px;border-top:1px solid rgba(255,255,255,0.1);flex-shrink:0}
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-.topbar{background:var(--bg);border-bottom:0.5px solid var(--bd);padding:0 18px;height:46px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.ptitle{font-size:13px;font-weight:500;color:var(--br)}
-.borg{background:var(--bl);color:var(--br);font-size:10px;padding:2px 7px;border-radius:var(--border-radius-md);font-weight:500}
-.tr{display:flex;align-items:center;gap:10px}
-.av{width:28px;height:28px;border-radius:50%;background:var(--bp);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500}
-.nb{position:relative;color:var(--ts);font-size:16px}
-.nd{width:6px;height:6px;background:var(--go);border-radius:50%;position:absolute;top:-1px;right:-1px;border:1px solid var(--bg)}
-.cnt{flex:1;overflow-y:auto;padding:16px 18px;background:var(--bgt)}
-.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.sc{background:var(--bg);border-radius:var(--border-radius-md);padding:11px 13px;border:0.5px solid var(--bd)}
-.sl{font-size:12px;color:var(--ts);margin-bottom:4px}
-.sv{font-size:22px;font-weight:500;color:var(--br)}
-.su{font-size:10px;color:#2d7d46;margin-top:2px}
-.su.dn{color:var(--bp)}
-.si{float:right;font-size:17px;color:var(--bl);margin-top:-1px}
-.card{background:var(--bg);border-radius:var(--border-radius-lg);border:0.5px solid var(--bd);padding:13px}
-.ct{font-size:14px;font-weight:500;color:var(--br);margin-bottom:10px;display:flex;align-items:center;gap:5px}
-.c2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
-.mr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--bd)}
-.mr:last-child{border-bottom:none}
-.ma{width:26px;height:26px;border-radius:50%;background:var(--bl);color:var(--br);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;flex-shrink:0}
-.mn{font-size:13px;font-weight:500;color:var(--tx)}
-.ms{font-size:12px;color:var(--ts)}
-.mb{margin-left:auto;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:500}
-.bac{background:#dcfce7;color:#166534}
-.bnw{background:#dbeafe;color:#1d4ed8}
-.bin{background:var(--bgs);color:var(--ts)}
-.bw{margin:6px 0}
-.bl2{display:flex;justify-content:space-between;font-size:10px;color:var(--ts);margin-bottom:2px}
-.bt{background:var(--bgs);border-radius:4px;height:6px;overflow:hidden}
-.bf{height:100%;border-radius:4px;background:var(--br)}
-.bf.pk{background:var(--bp)}
-.bf.gd{background:var(--go)}
-.bf.gr{background:#16a34a}
-.fr{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--bd);font-size:13px}
-.fr:last-child{border-bottom:none}
-.fa{font-weight:500;color:var(--br)}
-.fa.ot{color:var(--bp)}
-.si2{display:flex;gap:4px;padding:6px 0;border-bottom:0.5px solid var(--bd)}
-.si2:last-child{border-bottom:none}
-.stm{font-size:10px;color:var(--ts);min-width:44px}
-.stit{font-size:13px;font-weight:500;color:var(--tx)}
-.ssub{font-size:12px;color:var(--ts)}
-.cc{background:var(--bgs);border-radius:0;border-left:3px solid var(--br);padding:8px 10px;margin-bottom:6px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0}
-.pc{background:var(--bgs);border-radius:var(--border-radius-md);padding:8px 10px;margin-bottom:6px}
-.ptit{font-size:11px;font-weight:500;color:var(--tx);margin-bottom:2px}
-.pmet{font-size:10px;color:var(--ts);margin-bottom:4px}
-.pb{background:var(--bd);border-radius:4px;height:4px;overflow:hidden;margin-bottom:2px}
-.pf{height:100%;border-radius:4px;background:var(--br)}
-.pp{font-size:9px;color:var(--ts)}
-.kbc{background:var(--bgs);border-radius:var(--border-radius-md);padding:8px 10px;margin-bottom:6px;display:flex;gap:8px;align-items:flex-start}
-.kbi{width:28px;height:28px;border-radius:var(--border-radius-md);background:var(--bl);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--br);font-size:13px}
-.kbt{font-size:13px;font-weight:500;color:var(--tx)}
-.kbm{font-size:12px;color:var(--ts);margin-top:1px}
-.sq{background:var(--bgs);border-radius:var(--border-radius-md);padding:9px 11px;margin-bottom:6px}
-.sqt{font-size:11px;font-weight:500;color:var(--tx);margin-bottom:6px}
-.sr2{display:flex;gap:4px}
-.sb{width:24px;height:24px;border-radius:var(--border-radius-md);border:0.5px solid var(--bd);background:var(--bg);font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ts)}
-.sb.on{background:var(--br);color:#fff;border-color:var(--br)}
-.se{display:flex;justify-content:space-between;font-size:9px;color:var(--ts);margin-top:3px}
-.ci{display:flex;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--bd);align-items:flex-start}
-.ci:last-child{border-bottom:none}
-.cic{width:24px;height:24px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.kb2{background:var(--bg);border-radius:var(--border-radius-md);padding:10px;border:0.5px solid var(--bd);text-align:center}
-.kn{font-size:18px;font-weight:500;color:var(--br)}
-.kl{font-size:10px;color:var(--ts);margin-top:1px}
-.mc{height:44px;display:flex;align-items:flex-end;gap:2px}
-.bc{flex:1;background:var(--bl);border-radius:2px 2px 0 0}
-.bc:hover{background:var(--br)}
-.bc.rd{background:#f5c4ce}
-.bc.rd:hover{background:var(--bp)}
-.ab{background:var(--gl);border:0.5px solid var(--go);border-radius:var(--border-radius-md);padding:8px 12px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.at{font-size:13px;color:#7a4f00}
-.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.ph2{font-size:14px;font-weight:500;color:var(--br)}
-.bp2{background:var(--br);color:#fff;border:none;padding:6px 11px;border-radius:var(--border-radius-md);font-size:11px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.bo2{background:var(--bg);color:var(--br);border:0.5px solid var(--br);padding:6px 11px;border-radius:var(--border-radius-md);font-size:11px;cursor:pointer}
-.bgd{background:var(--go);color:#7a4f00;border:none;padding:6px 11px;border-radius:var(--border-radius-md);font-size:11px;cursor:pointer;font-weight:500}
-.fgp{display:flex;flex-direction:column;gap:2px;margin-bottom:7px}
-.fgl{font-size:10px;color:var(--ts);font-weight:500;text-transform:uppercase;letter-spacing:.3px}
-.fgi{border:0.5px solid var(--bd);border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx);background:var(--bg)}
-.mp{display:inline-flex;align-items:center;gap:3px;background:#dcfce7;color:#166534;font-size:9px;padding:2px 6px;border-radius:10px;font-weight:500}
-.cb{background:var(--bl);border:0.5px solid var(--bd);border-radius:var(--border-radius-md);padding:8px 11px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
-.pill{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:500}
-.pb2{background:var(--bl);color:var(--br)}
-.pg{background:#dcfce7;color:#166534}
-.pa{background:var(--gl);color:#7a4f00}
-.pr{background:#fde8e8;color:#991b1b}
-.hidden{display:none}
-.show{display:block}
-.dr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--bd)}
-.dr:last-child{border-bottom:none}
-</style>
-
-<div class="wrap">
-  <div class="side">
-    <div class="logo-area">
-      <div class="logo-row">
-        <div class="lc-wrap"><div class="lc1"></div><div class="lc2"></div><div class="lc3"></div><div class="lc4"></div><div class="lc5"></div></div>
-        <div><div class="lt1">ChurchTrak</div><div class="lt2">Care for Shepherds</div></div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Care for Shepherds — Project Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"
+    />
+    <style>
+      :root {
+        --brand: #d4537e;
+        --bl: #fbeaf0;
+        --bd: #993556;
+        --gold: #ef9f27;
+        --gl: #faeeda;
+        --blue: #378add;
+        --bll: #e6f1fb;
+        --teal: #1d9e75;
+        --tll: #e1f5ee;
+        --red: #e24b4a;
+        --rl: #fcebeb;
+        --g50: #f8f7f5;
+        --g100: #f1efe8;
+        --g200: #e0ded6;
+        --g300: #c8c6be;
+        --g400: #9b9a94;
+        --g500: #6b6a65;
+        --g600: #4a4945;
+        --g700: #2e2d2a;
+        --g800: #1a1918;
+        --white: #fff;
+        --ss: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+        --sm: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+        --sl: 0 8px 24px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.06);
+        --rs: 6px;
+        --rm: 10px;
+        --rl2: 14px;
+        --rx: 20px;
+        --sw: 240px;
+        --f: "Inter", system-ui, sans-serif;
+        --mono: "JetBrains Mono", monospace;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: var(--f);
+        background: var(--g50);
+        color: var(--g800);
+        font-size: 14px;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+      .app {
+        display: flex;
+        min-height: 100vh;
+      }
+      .sidebar {
+        width: var(--sw);
+        background: var(--white);
+        border-right: 1px solid var(--g200);
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 100;
+      }
+      .main {
+        margin-left: var(--sw);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .topbar {
+        background: var(--white);
+        border-bottom: 1px solid var(--g200);
+        padding: 0 28px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        box-shadow: var(--ss);
+      }
+      .content {
+        padding: 28px;
+        flex: 1;
+      }
+      .slogo {
+        padding: 20px 20px 16px;
+        border-bottom: 1px solid var(--g100);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .lm {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--gold), var(--brand));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+      .snav {
+        flex: 1;
+        padding: 12px 10px;
+        overflow-y: auto;
+      }
+      .nlbl {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--g400);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 12px 10px 4px;
+      }
+      .ni {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: var(--rs);
+        color: var(--g500);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s;
+        margin-bottom: 1px;
+        border: none;
+        background: none;
+        width: 100%;
+        text-align: left;
+      }
+      .ni:hover {
+        background: var(--g50);
+        color: var(--g800);
+      }
+      .ni.active {
+        background: var(--bl);
+        color: var(--bd);
+        font-weight: 600;
+      }
+      .nb {
+        margin-left: auto;
+        font-size: 10px;
+        background: var(--brand);
+        color: white;
+        padding: 1px 6px;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+      .sfoot {
+        padding: 12px 10px;
+        border-top: 1px solid var(--g100);
+      }
+      .abt {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: var(--rs);
+        border: 1.5px dashed var(--g300);
+        background: none;
+        color: var(--g500);
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.15s;
+      }
+      .abt:hover {
+        border-color: var(--brand);
+        color: var(--brand);
+        background: var(--bl);
+      }
+      .abt.on {
+        border-color: var(--brand);
+        color: var(--bd);
+        background: var(--bl);
+        border-style: solid;
+      }
+      .abadge {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        background: var(--bl);
+        color: var(--bd);
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid var(--brand);
+      }
+      .ppill {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        background: var(--tll);
+        border-radius: 20px;
+        font-size: 12px;
+        color: var(--teal);
+        font-weight: 500;
+      }
+      .sec {
+        display: none;
+      }
+      .sec.active {
+        display: block;
+        animation: fi 0.2s ease;
+      }
+      @keyframes fi {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .card {
+        background: var(--white);
+        border: 1px solid var(--g200);
+        border-radius: var(--rl2);
+        padding: 20px 24px;
+        margin-bottom: 16px;
+        box-shadow: var(--ss);
+      }
+      .ch {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .ct {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--g700);
+      }
+      .g3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .g2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      @media (max-width: 900px) {
+        .g3 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .g3,
+        .g2 {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          transform: translateX(-100%);
+        }
+        .main {
+          margin-left: 0;
+        }
+      }
+      .sc {
+        background: var(--white);
+        border: 1px solid var(--g200);
+        border-radius: var(--rl2);
+        padding: 20px;
+        box-shadow: var(--ss);
+        position: relative;
+        overflow: hidden;
+      }
+      .sc::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+      }
+      .sc.blue::before {
+        background: var(--blue);
+      }
+      .sc.teal::before {
+        background: var(--teal);
+      }
+      .sc.gold::before {
+        background: var(--gold);
+      }
+      .sc.brand::before {
+        background: var(--brand);
+      }
+      .si {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--rm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        margin-bottom: 12px;
+      }
+      .sv {
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .slb {
+        font-size: 12px;
+        color: var(--g400);
+        font-weight: 500;
+      }
+      .sc.blue .si {
+        background: var(--bll);
+        color: var(--blue);
+      }
+      .sc.blue .sv {
+        color: var(--blue);
+      }
+      .sc.teal .si {
+        background: var(--tll);
+        color: var(--teal);
+      }
+      .sc.teal .sv {
+        color: var(--teal);
+      }
+      .sc.gold .si {
+        background: var(--gl);
+        color: var(--gold);
+      }
+      .sc.gold .sv {
+        color: var(--gold);
+      }
+      .sc.brand .si {
+        background: var(--bl);
+        color: var(--brand);
+      }
+      .sc.brand .sv {
+        color: var(--brand);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .bblue {
+        background: var(--bll);
+        color: #0c447c;
+      }
+      .bteal {
+        background: var(--tll);
+        color: #085041;
+      }
+      .bgold {
+        background: var(--gl);
+        color: #633806;
+      }
+      .bred {
+        background: var(--rl);
+        color: #791f1f;
+      }
+      .bgray {
+        background: var(--g100);
+        color: var(--g600);
+      }
+      .bbrand {
+        background: var(--bl);
+        color: var(--bd);
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .cfe {
+        background: var(--bll);
+        color: #0c447c;
+      }
+      .cbe {
+        background: var(--tll);
+        color: #085041;
+      }
+      .clead {
+        background: var(--gl);
+        color: #633806;
+      }
+      .dt {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .dt th {
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--g400);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-bottom: 1px solid var(--g200);
+        background: var(--g50);
+      }
+      .dt td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--g100);
+        vertical-align: top;
+      }
+      .dt tbody tr:hover {
+        background: var(--g50);
+      }
+      .dt tbody tr:last-child td {
+        border-bottom: none;
+      }
+      .wl {
+        display: flex;
+        padding-left: 148px;
+        margin-bottom: 8px;
+      }
+      .wlb {
+        flex: 1;
+        text-align: center;
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--g400);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .tlr {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 5px;
+      }
+      .tll {
+        width: 140px;
+        font-size: 11px;
+        color: var(--g500);
+        flex-shrink: 0;
+        text-align: right;
+        padding-right: 8px;
+        font-weight: 500;
+      }
+      .tlt {
+        flex: 1;
+        background: var(--g100);
+        border-radius: 4px;
+        height: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+      .tlb {
+        height: 100%;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+        font-size: 10px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        transition: opacity 0.2s;
+      }
+      .tlr:hover .tlb {
+        opacity: 0.85;
+      }
+      .mi {
+        display: flex;
+        gap: 16px;
+        padding: 16px 20px;
+        border-radius: var(--rm);
+        border: 1px solid var(--g200);
+        background: var(--white);
+        margin-bottom: 10px;
+        box-shadow: var(--ss);
+        transition: box-shadow 0.2s;
+      }
+      .mi:hover {
+        box-shadow: var(--sm);
+      }
+      .mdo {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+        font-weight: 700;
+      }
+      .mdo.done {
+        background: var(--tll);
+        color: var(--teal);
+      }
+      .mdo.active {
+        background: var(--bll);
+        color: var(--blue);
+      }
+      .mdo.pending {
+        background: var(--g100);
+        color: var(--g400);
+      }
+      .mdate {
+        font-size: 11px;
+        font-weight: 600;
+        margin-top: 4px;
+      }
+      .mdate.done {
+        color: var(--teal);
+      }
+      .mdate.active {
+        color: var(--blue);
+      }
+      .mdate.pending {
+        color: var(--g400);
+      }
+      .spb {
+        margin-bottom: 20px;
+      }
+      .sph {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        background: var(--white);
+        border: 1px solid var(--g200);
+        border-radius: var(--rl2) var(--rl2) 0 0;
+        border-bottom: 2px solid var(--g100);
+        cursor: pointer;
+      }
+      .sph:hover {
+        background: var(--g50);
+      }
+      .spbd {
+        background: var(--white);
+        border: 1px solid var(--g200);
+        border-top: none;
+        border-radius: 0 0 var(--rl2) var(--rl2);
+      }
+      .trow {
+        display: flex;
+        gap: 14px;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--g100);
+        align-items: flex-start;
+      }
+      .trow:last-child {
+        border-bottom: none;
+      }
+      .meet {
+        display: flex;
+        gap: 16px;
+        padding: 18px 20px;
+        background: var(--white);
+        border: 1px solid var(--g200);
+        border-radius: var(--rl2);
+        margin-bottom: 12px;
+        box-shadow: var(--ss);
+      }
+      .mbar {
+        width: 4px;
+        border-radius: 2px;
+        flex-shrink: 0;
+        align-self: stretch;
+      }
+      .mbar.standup {
+        background: var(--blue);
+      }
+      .mbar.mentor {
+        background: var(--teal);
+      }
+      .mbar.review {
+        background: var(--gold);
+      }
+      .tool {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--g100);
+      }
+      .tool:last-child {
+        border-bottom: none;
+      }
+      .tbox {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--rm);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        border: 1px solid var(--g200);
+      }
+      .code {
+        background: var(--g800);
+        color: #a8c7fa;
+        border-radius: var(--rm);
+        padding: 16px 20px;
+        font-family: var(--mono);
+        font-size: 12px;
+        line-height: 1.8;
+        margin: 10px 0;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+      .al {
+        display: flex;
+        gap: 10px;
+        padding: 14px 16px;
+        border-radius: var(--rm);
+        margin: 12px 0;
+        font-size: 13px;
+      }
+      .ali {
+        background: var(--bll);
+        color: #0c447c;
+        border: 1px solid #b5d4f4;
+      }
+      .alw {
+        background: var(--gl);
+        color: #633806;
+        border: 1px solid #fac775;
+      }
+      .als {
+        background: var(--tll);
+        color: #085041;
+        border: 1px solid #9fe1cb;
+      }
+      .al .ti {
+        font-size: 16px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .pbo {
+        background: var(--g200);
+        border-radius: 4px;
+        height: 6px;
+        overflow: hidden;
+      }
+      .pbi {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.5s ease;
+      }
+      .apanel {
+        position: fixed;
+        right: 0;
+        top: 0;
+        height: 100vh;
+        width: 400px;
+        background: var(--white);
+        border-left: 1px solid var(--g200);
+        box-shadow: var(--sl);
+        z-index: 200;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .apanel.open {
+        transform: translateX(0);
+      }
+      .aph {
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--g200);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .apb {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+      }
+      .apf {
+        padding: 16px 20px;
+        border-top: 1px solid var(--g200);
+        display: flex;
+        gap: 10px;
+      }
+      .atbar {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--g800);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 40px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 180;
+        box-shadow: var(--sl);
+        font-size: 12px;
+        font-weight: 500;
+        transition: opacity 0.3s;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .atbar.show {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .atb {
+        background: rgba(255, 255, 255, 0.12);
+        border: none;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        transition: background 0.15s;
+        font-family: var(--f);
+      }
+      .atb:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .atb.danger {
+        background: rgba(228, 75, 74, 0.3);
+      }
+      .atb.danger:hover {
+        background: rgba(228, 75, 74, 0.5);
+      }
+      .admin-mode .editable {
+        cursor: pointer;
+        border-radius: 4px;
+        transition:
+          background 0.15s,
+          outline 0.15s;
+        outline: 2px dashed transparent;
+      }
+      .admin-mode .editable:hover {
+        outline: 2px dashed var(--brand);
+        background: rgba(212, 83, 126, 0.05);
+      }
+      .liwrap {
+        position: relative;
+      }
+      .admin-mode .liwrap:hover .iact {
+        display: flex;
+      }
+      .iact {
+        display: none;
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        gap: 4px;
+        z-index: 10;
+        align-items: center;
+      }
+      .admin-mode .addrow {
+        display: flex !important;
+      }
+      .fg {
+        margin-bottom: 16px;
+      }
+      .fl {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--g500);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 6px;
+        display: block;
+      }
+      .fi {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid var(--g200);
+        border-radius: var(--rs);
+        font-family: var(--f);
+        font-size: 13px;
+        color: var(--g800);
+        background: var(--white);
+        transition: border-color 0.15s;
+        outline: none;
+      }
+      .fi:focus {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgba(212, 83, 126, 0.1);
+      }
+      .fta {
+        min-height: 80px;
+        resize: vertical;
+      }
+      .fsl {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239B9A94' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        padding-right: 30px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 16px;
+        border-radius: var(--rs);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: all 0.15s;
+        font-family: var(--f);
+      }
+      .bp {
+        background: var(--brand);
+        color: white;
+      }
+      .bp:hover {
+        background: var(--bd);
+      }
+      .bgh {
+        background: none;
+        color: var(--g600);
+        border: 1px solid var(--g200);
+      }
+      .bgh:hover {
+        background: var(--g50);
+      }
+      .bsm {
+        padding: 5px 10px;
+        font-size: 11px;
+      }
+      .bic {
+        padding: 5px;
+        border-radius: var(--rs);
+        background: var(--white);
+        border: 1px solid var(--g200);
+        cursor: pointer;
+        color: var(--g400);
+        transition: all 0.15s;
+        font-size: 12px;
+        box-shadow: var(--ss);
+      }
+      .bic:hover {
+        background: var(--g100);
+        color: var(--g700);
+      }
+      .bdel {
+        background: var(--rl);
+        color: var(--red);
+        border: none;
+        padding: 4px 8px;
+        border-radius: var(--rs);
+        font-size: 10px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .lov {
+        position: fixed;
+        inset: 0;
+        background: rgba(26, 25, 24, 0.7);
+        backdrop-filter: blur(4px);
+        z-index: 300;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .lbox {
+        background: var(--white);
+        border-radius: var(--rx);
+        padding: 36px 40px;
+        width: 340px;
+        box-shadow: var(--sl);
+      }
+      .lerr {
+        color: var(--red);
+        font-size: 12px;
+        margin-top: 8px;
+        display: none;
+      }
+      .tag {
+        display: inline-block;
+        background: var(--g100);
+        color: var(--g600);
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 4px;
+        font-family: var(--mono);
+        font-weight: 500;
+      }
+      .toast {
+        position: fixed;
+        bottom: 80px;
+        right: 24px;
+        background: var(--g800);
+        color: white;
+        padding: 12px 18px;
+        border-radius: var(--rm);
+        font-size: 13px;
+        font-weight: 500;
+        z-index: 500;
+        transform: translateY(80px);
+        transition: transform 0.3s;
+        box-shadow: var(--sl);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .toast.show {
+        transform: translateY(0);
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--g200);
+        border-radius: 4px;
+      }
+      .stitle {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--g800);
+        margin-bottom: 4px;
+      }
+      .ssub {
+        font-size: 13px;
+        color: var(--g400);
+        margin-bottom: 24px;
+      }
+      .addrow {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border: 1.5px dashed var(--g200);
+        border-radius: var(--rs);
+        color: var(--g400);
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.15s;
+        background: none;
+        width: 100%;
+        margin-top: 8px;
+        font-family: var(--f);
+      }
+      .addrow:hover {
+        border-color: var(--brand);
+        color: var(--brand);
+        background: var(--bl);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="lov" id="loginOverlay" style="display: none">
+      <div class="lbox">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+          "
+        >
+          <div class="lm"><i class="ti ti-heart"></i></div>
+          <div>
+            <div style="font-size: 14px; font-weight: 700">
+              Care for Shepherds
+            </div>
+            <div style="font-size: 11px; color: var(--g400)">Admin Access</div>
+          </div>
+        </div>
+        <div style="font-size: 20px; font-weight: 700; margin-bottom: 4px">
+          Sign in to edit
+        </div>
+        <div style="font-size: 13px; color: var(--g400); margin-bottom: 24px">
+          Password unlocks full editing on every visible element.
+        </div>
+        <div class="fg">
+          <label class="fl">Password</label>
+          <input
+            type="password"
+            class="fi"
+            id="loginPwd"
+            placeholder="Enter admin password"
+            onkeydown="if (event.key === 'Enter') doLogin();"
+          />
+          <div class="lerr" id="loginErr">Incorrect password. Try again.</div>
+        </div>
+        <button class="btn bp" style="width: 100%" onclick="doLogin()">
+          <i class="ti ti-lock-open"></i> Unlock Admin Mode
+        </button>
+        <button
+          class="btn bgh"
+          style="width: 100%; margin-top: 8px"
+          onclick="closeLogin()"
+        >
+          Cancel
+        </button>
       </div>
     </div>
-    <div style="padding:6px 0">
-      <div class="nl">Main</div>
-      <div class="ni on" onclick="go('dash',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</div>
-      <div class="ni" onclick="go('mem',this)"><i class="ti ti-users" aria-hidden="true"></i> Members</div>
-      <div class="ni" onclick="go('fin',this)"><i class="ti ti-currency-dollar" aria-hidden="true"></i> Finance</div>
-      <div class="ni" onclick="go('com',this)"><i class="ti ti-message-circle" aria-hidden="true"></i> Communication</div>
-      <div class="nl">Pastoral care</div>
-      <div class="ni" onclick="go('wel',this)"><i class="ti ti-heart" aria-hidden="true"></i> Wellness account</div>
-      <div class="ni" onclick="go('cou',this)"><i class="ti ti-stethoscope" aria-hidden="true"></i> Counseling</div>
-      <div class="ni" onclick="go('svc',this)"><i class="ti ti-calendar-event" aria-hidden="true"></i> Service programming</div>
-      <div class="nl">Operations</div>
-      <div class="ni" onclick="go('prj',this)"><i class="ti ti-checklist" aria-hidden="true"></i> Projects</div>
-      <div class="ni" onclick="go('kb',this)"><i class="ti ti-books" aria-hidden="true"></i> Knowledge base</div>
-      <div class="ni" onclick="go('don',this)"><i class="ti ti-heart-handshake" aria-hidden="true"></i> Donors & partners</div>
-      <div class="ni" onclick="go('ana',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i> Analytics</div>
-    </div>
-    <div class="sfooter">
-      <div style="display:flex;align-items:center;gap:7px">
-        <div style="width:26px;height:26px;border-radius:50%;background:var(--bp);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:500">SK</div>
-        <div><div style="color:#fff;font-size:11px;font-weight:500">Rev. S. Kariuki</div><div style="color:rgba(255,255,255,0.45);font-size:9px">Church admin</div></div>
-      </div>
-    </div>
-  </div>
 
-  <div class="main">
-    <div class="topbar">
-      <div style="display:flex;align-items:center;gap:8px">
-        <span class="ptitle" id="ttl">Dashboard</span>
-        <span class="borg">Daystar Community Church</span>
-      </div>
-      <div class="tr">
-        <div class="nb"><i class="ti ti-bell" aria-hidden="true"></i><div class="nd"></div></div>
-        <span style="font-size:11px;color:var(--ts)">Rev. Samuel Kariuki</span>
-        <div class="av">SK</div>
-      </div>
+    <div class="toast" id="toast">
+      <i class="ti ti-check"></i> <span id="toastMsg"></span>
     </div>
 
-    <div class="cnt">
+    <div class="atbar" id="atbar">
+      <i class="ti ti-shield-check" style="color: var(--brand)"></i>
+      <span style="color: var(--g300)"
+        >Admin mode — click anything to edit</span
+      >
+      <button class="atb" onclick="exportData()">
+        <i class="ti ti-download"></i> Export JSON
+      </button>
+      <button class="atb" onclick="triggerImport()">
+        <i class="ti ti-upload"></i> Import JSON
+      </button>
+      <button class="atb danger" onclick="resetAll()">
+        <i class="ti ti-refresh"></i> Reset defaults
+      </button>
+      <input
+        type="file"
+        id="importFile"
+        style="display: none"
+        accept=".json"
+        onchange="importData(event)"
+      />
+    </div>
 
-      <!-- DASHBOARD -->
-      <div id="p-dash" class="show">
-        <div class="ab"><i class="ti ti-alert-triangle" style="color:var(--go);font-size:15px" aria-hidden="true"></i><span class="at"><strong>Wellness alert:</strong> Rev. Kariuki has not taken a sabbatical in 8 months. Burnout risk is HIGH — rest recommended within 30 days.</span></div>
-        <div class="sg">
-          <div class="sc"><i class="ti ti-users si" aria-hidden="true"></i><div class="sl">Total members</div><div class="sv">1,247</div><div class="su">↑ 12% this month</div></div>
-          <div class="sc"><i class="ti ti-currency-dollar si" aria-hidden="true"></i><div class="sl">Monthly offerings</div><div class="sv">KES 487K</div><div class="su">↑ 8% vs last month</div></div>
-          <div class="sc"><i class="ti ti-heart si" aria-hidden="true"></i><div class="sl">Wellness fund</div><div class="sv">KES 92K</div><div class="su dn">Ring-fenced account</div></div>
-          <div class="sc"><i class="ti ti-calendar-event si" aria-hidden="true"></i><div class="sl">Sunday attendance</div><div class="sv">94%</div><div class="su">↑ 3pts this quarter</div></div>
+    <div class="apanel" id="apanel">
+      <div class="aph">
+        <div style="font-size: 15px; font-weight: 700">
+          <i class="ti ti-pencil" style="color: var(--brand)"></i>
+          <span id="ptitle">Edit</span>
         </div>
-        <div class="c2">
-          <div class="card">
-            <div class="ct"><i class="ti ti-users" aria-hidden="true"></i> Recent members</div>
-            <div class="mr"><div class="ma">GN</div><div><div class="mn">Grace Njoroge</div><div class="ms">Joined 2 days ago · Cell Group A</div></div><span class="mb bnw">New</span></div>
-            <div class="mr"><div class="ma">JM</div><div><div class="mn">James Mwangi</div><div class="ms">Deacon · Finance volunteer</div></div><span class="mb bac">Active</span></div>
-            <div class="mr"><div class="ma">AM</div><div><div class="mn">Aisha Mohamed</div><div class="ms">Worship team · Soprano</div></div><span class="mb bac">Active</span></div>
-            <div class="mr"><div class="ma">DW</div><div><div class="mn">David Waweru</div><div class="ms">Last seen 3 weeks ago</div></div><span class="mb bin">Inactive</span></div>
-          </div>
-          <div class="card">
-            <div class="ct"><i class="ti ti-calendar" aria-hidden="true"></i> This week</div>
-            <div class="si2"><div class="stm">Sun 9AM</div><div><div class="stit">Main service</div><div class="ssub">Sermon: Rev. Kariuki · Worship Team A</div></div></div>
-            <div class="si2"><div class="stm">Tue 6PM</div><div><div class="stit">Cell groups</div><div class="ssub">7 groups across Nairobi</div></div></div>
-            <div class="si2"><div class="stm">Wed 7PM</div><div><div class="stit">Prayer meeting</div><div class="ssub">Intercessory team · Hall B</div></div></div>
-            <div class="si2"><div class="stm">Fri 5PM</div><div><div class="stit">Counseling sessions</div><div class="ssub">3 appointments booked</div></div></div>
-          </div>
-        </div>
-        <div class="c2">
-          <div class="card">
-            <div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i> Monthly giving — 2026</div>
-            <div class="mc"><div class="bc" style="height:55%"></div><div class="bc" style="height:62%"></div><div class="bc" style="height:48%"></div><div class="bc" style="height:70%"></div><div class="bc" style="height:65%"></div><div class="bc" style="height:80%"></div><div class="bc" style="height:75%"></div><div class="bc" style="height:88%"></div><div class="bc" style="height:72%"></div><div class="bc" style="height:91%"></div><div class="bc" style="height:85%"></div><div class="bc" style="height:95%"></div></div>
-            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--ts);margin-top:2px"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
-          </div>
-          <div class="card">
-            <div class="ct"><i class="ti ti-heart" aria-hidden="true"></i> Pastoral burnout index</div>
-            <div class="bw"><div class="bl2"><span>Emotional exhaustion</span><span style="color:var(--bp);font-weight:500">High — 78%</span></div><div class="bt"><div class="bf pk" style="width:78%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Workload pressure</span><span style="color:#d97706;font-weight:500">Medium — 55%</span></div><div class="bt"><div class="bf gd" style="width:55%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Personal accomplishment</span><span style="color:#16a34a;font-weight:500">Good — 72%</span></div><div class="bt"><div class="bf gr" style="width:72%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Rest & recovery</span><span style="color:var(--bp);font-weight:500">Critical — 18%</span></div><div class="bt"><div class="bf pk" style="width:18%"></div></div></div>
-          </div>
-        </div>
+        <button class="bic" onclick="closePanel()" style="box-shadow: none">
+          <i class="ti ti-x"></i>
+        </button>
       </div>
+      <div class="apb" id="pbody"></div>
+      <div class="apf">
+        <button class="btn bp" onclick="savePanel()">
+          <i class="ti ti-check"></i> Save changes
+        </button>
+        <button class="btn bgh" onclick="closePanel()">Cancel</button>
+      </div>
+    </div>
 
-      <!-- MEMBERS -->
-      <div id="p-mem" class="hidden">
-        <div class="ph"><span class="ph2">Member management</span><button class="bp2"><i class="ti ti-plus" aria-hidden="true"></i> Add member</button></div>
-        <div class="sg">
-          <div class="sc"><div class="sl">Total members</div><div class="sv">1,247</div><div class="su">↑ 47 this month</div></div>
-          <div class="sc"><div class="sl">Active</div><div class="sv">1,089</div><div class="su">87% of total</div></div>
-          <div class="sc"><div class="sl">Small groups</div><div class="sv">23</div><div class="su">7 cell, 16 ministry</div></div>
-          <div class="sc"><div class="sl">Baptisms YTD</div><div class="sv">34</div><div class="su">↑ 6 vs last year</div></div>
-        </div>
-        <div class="c2">
-          <div class="card">
-            <div class="ct"><i class="ti ti-search" aria-hidden="true"></i> Member directory</div>
-            <div style="margin-bottom:8px"><input class="fgi" style="width:100%" placeholder="Search by name, group or ministry…"></div>
-            <div class="mr"><div class="ma">SK</div><div><div class="mn">Rev. Samuel Kariuki</div><div class="ms">Pastor · Lead minister</div></div><span class="mb bac">Active</span></div>
-            <div class="mr"><div class="ma">GN</div><div><div class="mn">Grace Njoroge</div><div class="ms">Cell Group A · Jan 2026</div></div><span class="mb bnw">New</span></div>
-            <div class="mr"><div class="ma">JM</div><div><div class="mn">James Mwangi</div><div class="ms">Deacon · Finance volunteer</div></div><span class="mb bac">Active</span></div>
-            <div class="mr"><div class="ma">AM</div><div><div class="mn">Aisha Mohamed</div><div class="ms">Worship team · Soprano</div></div><span class="mb bac">Active</span></div>
-            <div class="mr"><div class="ma">PO</div><div><div class="mn">Peter Otieno</div><div class="ms">Youth ministry leader</div></div><span class="mb bac">Active</span></div>
-            <div class="mr"><div class="ma">DW</div><div><div class="mn">Dorothy Wanjiku</div><div class="ms">Last seen 6 weeks ago</div></div><span class="mb bin">Inactive</span></div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="slogo">
+          <div class="lm"><i class="ti ti-heart"></i></div>
+          <div>
+            <div style="font-size: 13px; font-weight: 600">
+              Care for Shepherds
+            </div>
+            <div style="font-size: 10px; color: var(--g400)">
+              Project Dashboard
+            </div>
           </div>
-          <div class="card">
-            <div class="ct"><i class="ti ti-chart-pie" aria-hidden="true"></i> Membership breakdown</div>
-            <div class="bw"><div class="bl2"><span>Adults (18–60)</span><span>648</span></div><div class="bt"><div class="bf" style="width:52%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Youth (13–17)</span><span>287</span></div><div class="bt"><div class="bf pk" style="width:23%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Children (0–12)</span><span>198</span></div><div class="bt"><div class="bf gd" style="width:16%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Senior (60+)</span><span>114</span></div><div class="bt"><div class="bf" style="width:9%;background:var(--ts)"></div></div></div>
-            <div style="margin-top:10px;padding-top:8px;border-top:0.5px solid var(--bd)">
-              <div class="ct" style="margin-bottom:7px"><i class="ti ti-calendar-check" aria-hidden="true"></i> Attendance — last 4 Sundays</div>
-              <div class="bw"><div class="bl2"><span>May 4</span><span>891</span></div><div class="bt"><div class="bf" style="width:71%"></div></div></div>
-              <div class="bw"><div class="bl2"><span>May 11</span><span>934</span></div><div class="bt"><div class="bf" style="width:75%"></div></div></div>
-              <div class="bw"><div class="bl2"><span>May 18</span><span>912</span></div><div class="bt"><div class="bf" style="width:73%"></div></div></div>
-              <div class="bw"><div class="bl2"><span>May 25</span><span>1,071</span></div><div class="bt"><div class="bf" style="width:86%"></div></div></div>
+        </div>
+        <nav class="snav">
+          <div class="nlbl">Project</div>
+          <button class="ni active" onclick="go('overview', this)">
+            <i class="ti ti-layout-dashboard"></i> Overview
+          </button>
+          <button class="ni" onclick="go('timeline', this)">
+            <i class="ti ti-timeline"></i> Timeline
+          </button>
+          <button class="ni" onclick="go('sprints', this)">
+            <i class="ti ti-list-check"></i> Sprints
+          </button>
+          <button class="ni" onclick="go('milestones', this)">
+            <i class="ti ti-flag"></i> Milestones
+            <span class="nb" id="mcnt">6</span>
+          </button>
+          <div class="nlbl">Team</div>
+          <button class="ni" onclick="go('team', this)">
+            <i class="ti ti-users"></i> Team &amp; Roles
+          </button>
+          <button class="ni" onclick="go('meetings', this)">
+            <i class="ti ti-video"></i> Meetings
+          </button>
+          <div class="nlbl">Technical</div>
+          <button class="ni" onclick="go('stack', this)">
+            <i class="ti ti-cpu"></i> Tech Stack
+          </button>
+          <button class="ni" onclick="go('srs', this)">
+            <i class="ti ti-file-description"></i> SRS Notes
+          </button>
+        </nav>
+        <div class="sfoot">
+          <button class="abt" id="admBtn" onclick="toggleAdmin()">
+            <i class="ti ti-lock" id="admIcon"></i>
+            <span id="admLbl">Admin mode</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <div>
+              <div style="font-size: 15px; font-weight: 600" id="topTitle">
+                Overview
+              </div>
+              <div style="font-size: 12px; color: var(--g400)">
+                June 10 – July 1, 2026 · 4 weeks
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <div class="ppill">
+              <i class="ti ti-chart-bar"></i><span>Week 1 of 5</span>
+            </div>
+            <div class="abadge" id="admBadge" style="display: none">
+              <i class="ti ti-shield-check"></i> Admin
+            </div>
+          </div>
+        </header>
+        <div class="content">
+          <!-- OVERVIEW -->
+          <div class="sec active" id="overview">
+            <div class="stitle editable" id="el-projectTitle"></div>
+            <div class="ssub editable" id="el-projectSub"></div>
+            <div class="g3" id="statCards"></div>
+            <div class="card">
+              <div class="ch">
+                <div class="ct">Team</div>
+                <button class="addrow bgh btn bsm" onclick="addTeamMember()">
+                  <i class="ti ti-plus"></i> Add member
+                </button>
+              </div>
+              <div
+                id="teamChips"
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: 10px;
+                  margin-bottom: 16px;
+                "
+              ></div>
+              <div id="progressBars"></div>
+            </div>
+            <div class="card">
+              <div class="ch">
+                <div class="ct">5-Week Phase Summary</div>
+                <button class="addrow btn bgh bsm" onclick="addPhase()">
+                  <i class="ti ti-plus"></i> Add week
+                </button>
+              </div>
+              <table class="dt">
+                <thead>
+                  <tr>
+                    <th>Week</th>
+                    <th>Phase</th>
+                    <th>Focus</th>
+                    <th>Milestone</th>
+                    <th id="pth" style="display: none"></th>
+                  </tr>
+                </thead>
+                <tbody id="phaseTable"></tbody>
+              </table>
+            </div>
+            <div class="al alw" id="ov-alert">
+              <i class="ti ti-bulb"></i>
+              <div id="el-overviewAlert" class="editable" style="flex: 1"></div>
+            </div>
+          </div>
+
+          <!-- TIMELINE -->
+          <div class="sec" id="timeline">
+            <div class="stitle editable" id="el-timelineTitle"></div>
+            <div class="ssub editable" id="el-timelineSub"></div>
+            <div class="card">
+              <div class="ch">
+                <div class="ct">Gantt Chart</div>
+                <button class="addrow btn bgh bsm" onclick="addTlRow()">
+                  <i class="ti ti-plus"></i> Add row
+                </button>
+              </div>
+              <div id="tlWrap"></div>
+              <div
+                id="tlLeg"
+                style="
+                  display: flex;
+                  gap: 16px;
+                  flex-wrap: wrap;
+                  margin-top: 16px;
+                  padding-top: 16px;
+                  border-top: 1px solid var(--g100);
+                  font-size: 12px;
+                "
+              ></div>
+            </div>
+          </div>
+
+          <!-- MILESTONES -->
+          <div class="sec" id="milestones">
+            <div class="stitle">Key Milestones</div>
+            <div class="ssub">Checkpoints from kickoff to demo day</div>
+            <button class="addrow" id="addMsBtn" onclick="addMilestone()">
+              <i class="ti ti-plus"></i> Add milestone
+            </button>
+            <div id="msList"></div>
+          </div>
+
+          <!-- SPRINTS -->
+          <div class="sec" id="sprints">
+            <div class="stitle">Sprint Breakdown</div>
+            <div class="ssub">Task assignments per developer, per week</div>
+            <button class="addrow" id="addSpBtn" onclick="addSprint()">
+              <i class="ti ti-plus"></i> Add sprint
+            </button>
+            <div id="sprintList"></div>
+          </div>
+
+          <!-- TEAM -->
+          <div class="sec" id="team">
+            <div class="stitle">Team Roles &amp; Responsibilities</div>
+            <div class="ssub">
+              Who owns what — and the Definition of Done every ticket must meet
+            </div>
+            <div class="g2" id="teamCards"></div>
+            <div class="card" id="dodCard"></div>
+          </div>
+
+          <!-- MEETINGS -->
+          <div class="sec" id="meetings">
+            <div class="stitle">Meeting Cadence</div>
+            <div class="ssub">
+              Standups, sprint reviews, and mentor check-ins
+            </div>
+            <div class="g2" id="meetStats"></div>
+            <div class="card" id="standupCard"></div>
+            <div class="card">
+              <div class="ch">
+                <div class="ct">Scheduled Meetings</div>
+                <button class="addrow btn bgh bsm" onclick="addMeeting()">
+                  <i class="ti ti-plus"></i> Add meeting
+                </button>
+              </div>
+              <div id="meetList"></div>
+            </div>
+            <div class="card" id="slackCard"></div>
+          </div>
+
+          <!-- STACK -->
+          <div class="sec" id="stack">
+            <div class="stitle editable" id="el-stackTitle"></div>
+            <div class="ssub editable" id="el-stackSub"></div>
+            <div class="al als" id="stackVerdict">
+              <i class="ti ti-check"></i>
+              <div id="el-stackVerdict" class="editable" style="flex: 1"></div>
+            </div>
+            <div class="g2" id="stackCards"></div>
+            <div class="card">
+              <div class="ch">
+                <div class="ct">Integrations &amp; Infrastructure</div>
+                <button class="addrow btn bgh bsm" onclick="addIntegration()">
+                  <i class="ti ti-plus"></i> Add
+                </button>
+              </div>
+              <table class="dt">
+                <thead>
+                  <tr>
+                    <th>Service</th>
+                    <th>Purpose</th>
+                    <th>Package/SDK</th>
+                    <th id="ith" style="display: none"></th>
+                  </tr>
+                </thead>
+                <tbody id="intTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SRS -->
+          <div class="sec" id="srs">
+            <div class="stitle">SRS Review &amp; Advice</div>
+            <div class="ssub">
+              What's good, what's missing, and what to fix before writing code
+            </div>
+            <div class="al alw" id="srsRiskBox">
+              <i class="ti ti-alert-triangle"></i>
+              <div id="el-srsRisk" class="editable" style="flex: 1"></div>
+            </div>
+            <div class="card">
+              <div class="ch">
+                <div class="ct">
+                  <i class="ti ti-check" style="color: var(--teal)"></i> What's
+                  good in the SRS
+                </div>
+                <button class="addrow btn bgh bsm" onclick="addSrsGood()">
+                  <i class="ti ti-plus"></i> Add
+                </button>
+              </div>
+              <ul
+                id="srsGoodList"
+                style="padding-left: 16px; font-size: 13px; color: var(--g600)"
+              ></ul>
+            </div>
+            <div class="card">
+              <div class="ch">
+                <div class="ct">
+                  <i
+                    class="ti ti-alert-triangle"
+                    style="color: var(--gold)"
+                  ></i>
+                  Gaps that need fixing
+                </div>
+                <button class="addrow btn bgh bsm" onclick="addSrsGap()">
+                  <i class="ti ti-plus"></i> Add
+                </button>
+              </div>
+              <table class="dt">
+                <thead>
+                  <tr>
+                    <th>Gap</th>
+                    <th>Recommendation</th>
+                    <th id="gth" style="display: none"></th>
+                  </tr>
+                </thead>
+                <tbody id="srsGapTable"></tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="ch">
+                <div class="ct">MVP Module Priority</div>
+                <button class="addrow btn bgh bsm" onclick="addSrsMvp()">
+                  <i class="ti ti-plus"></i> Add
+                </button>
+              </div>
+              <table class="dt">
+                <thead>
+                  <tr>
+                    <th>Priority</th>
+                    <th>Module</th>
+                    <th>Rationale</th>
+                    <th id="mth" style="display: none"></th>
+                  </tr>
+                </thead>
+                <tbody id="srsMvpTable"></tbody>
+              </table>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- FINANCE -->
-      <div id="p-fin" class="hidden">
-        <div class="ph"><span class="ph2">Financial management</span><button class="bp2"><i class="ti ti-plus" aria-hidden="true"></i> Record transaction</button></div>
-        <div class="sg">
-          <div class="sc"><div class="sl">Total income — May</div><div class="sv">KES 531K</div><div class="su">↑ 11% vs April</div></div>
-          <div class="sc"><div class="sl">Total expenses</div><div class="sv">KES 312K</div><div class="su dn">Review utilities</div></div>
-          <div class="sc"><div class="sl">Net surplus</div><div class="sv">KES 219K</div><div class="su">Healthy balance</div></div>
-          <div class="sc"><div class="sl">Wellness fund</div><div class="sv">KES 92K</div><div class="su">Ring-fenced account</div></div>
-        </div>
-        <div class="c2">
-          <div class="card">
-            <div class="ct"><i class="ti ti-list" aria-hidden="true"></i> Recent transactions</div>
-            <div class="fr"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Sunday tithes — May 25</div><div style="font-size:10px;color:var(--ts)">M-Pesa + Cash <span class="mp"><i class="ti ti-device-mobile" aria-hidden="true"></i> M-Pesa</span></div></div><span class="fa">+ KES 218,400</span></div>
-            <div class="fr"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Utility bills — church hall</div><div style="font-size:10px;color:var(--ts)">KPLC + Water · May 2026</div></div><span class="fa ot">- KES 28,000</span></div>
-            <div class="fr"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Donor transfer — ACK Foundation</div><div style="font-size:10px;color:var(--ts)">Bank transfer · Partnership grant</div></div><span class="fa">+ KES 150,000</span></div>
-            <div class="fr"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Wellness fund deposit</div><div style="font-size:10px;color:var(--ts)">Monthly contribution</div></div><span class="fa">+ KES 45,000</span></div>
-            <div class="fr"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Community outreach — Kibera</div><div style="font-size:10px;color:var(--ts)">Project disbursement</div></div><span class="fa ot">- KES 67,000</span></div>
-          </div>
-          <div class="card">
-            <div class="ct"><i class="ti ti-chart-donut" aria-hidden="true"></i> Budget utilisation — May</div>
-            <div class="bw"><div class="bl2"><span>Salaries & stipends</span><span>72%</span></div><div class="bt"><div class="bf" style="width:72%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Utilities & premises</span><span>45%</span></div><div class="bt"><div class="bf pk" style="width:45%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Outreach & missions</span><span>88%</span></div><div class="bt"><div class="bf gr" style="width:88%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Wellness fund</span><span>61%</span></div><div class="bt"><div class="bf gd" style="width:61%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Admin & operations</span><span>33%</span></div><div class="bt"><div class="bf" style="width:33%;background:var(--ts)"></div></div></div>
-            <div style="margin-top:8px;padding:8px;background:#f0fdf4;border-radius:var(--border-radius-md);border-left:3px solid #16a34a">
-              <div style="font-size:11px;font-weight:500;color:#166534">M-Pesa integration active</div>
-              <div style="font-size:10px;color:var(--ts);margin-top:1px">KES 218,400 received via Daraja API · Auto-reconciled</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- COMMUNICATION -->
-      <div id="p-com" class="hidden">
-        <div class="ph"><span class="ph2">Communication centre</span><button class="bp2"><i class="ti ti-send" aria-hidden="true"></i> New broadcast</button></div>
-        <div class="c3">
-          <div class="sc"><div class="sl">SMS sent — May</div><div class="sv">3,421</div><div class="su">94% delivered</div></div>
-          <div class="sc"><div class="sl">Emails sent</div><div class="sv">1,892</div><div class="su">78% open rate</div></div>
-          <div class="sc"><div class="sl">WhatsApp messages</div><div class="sv">847</div><div class="su">99% delivered</div></div>
-        </div>
-        <div class="c2">
-          <div class="card">
-            <div class="ct"><i class="ti ti-history" aria-hidden="true"></i> Recent broadcasts</div>
-            <div class="ci"><div class="cic" style="background:#dcfce7;color:#166534"><i class="ti ti-message" aria-hidden="true"></i></div><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Sunday service reminder</div><div style="font-size:10px;color:var(--ts)">SMS · 1,247 recipients · 96% delivered · May 24</div></div></div>
-            <div class="ci"><div class="cic" style="background:#dbeafe;color:#1d4ed8"><i class="ti ti-mail" aria-hidden="true"></i></div><div><div style="font-size:11px;font-weight:500;color:var(--tx)">May newsletter — ministry updates</div><div style="font-size:10px;color:var(--ts)">Email · 834 recipients · 80% open rate · May 20</div></div></div>
-            <div class="ci"><div class="cic" style="background:#d1fae5;color:#065f46"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Prayer request — Mwangi family</div><div style="font-size:10px;color:var(--ts)">WhatsApp · Cell group leaders · May 23</div></div></div>
-            <div class="ci"><div class="cic" style="background:var(--gl);color:#7a4f00"><i class="ti ti-bell" aria-hidden="true"></i></div><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Youth camp registration open</div><div style="font-size:10px;color:var(--ts)">Push · Youth (13–25) · May 22</div></div></div>
-            <div class="ci"><div class="cic" style="background:var(--bl);color:var(--br)"><i class="ti ti-receipt" aria-hidden="true"></i></div><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Tithe acknowledgement</div><div style="font-size:10px;color:var(--ts)">SMS · Auto-sent after M-Pesa receipt · May 25</div></div></div>
-          </div>
-          <div class="card">
-            <div class="ct"><i class="ti ti-send" aria-hidden="true"></i> New broadcast</div>
-            <div style="margin-bottom:8px"><div class="fgl" style="margin-bottom:4px">Channel</div><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="pill pb2" style="cursor:pointer"><i class="ti ti-message" aria-hidden="true"></i> SMS</span><span class="pill" style="background:#dbeafe;color:#1d4ed8;cursor:pointer"><i class="ti ti-mail" aria-hidden="true"></i> Email</span><span class="pill" style="background:#d1fae5;color:#065f46;cursor:pointer"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="pill" style="background:var(--bgs);color:var(--ts);cursor:pointer"><i class="ti ti-bell" aria-hidden="true"></i> Push</span></div></div>
-            <div class="fgp"><div class="fgl">Audience</div><select class="fgi"><option>All members (1,247)</option><option>Cell group leaders (23)</option><option>Youth (287)</option><option>Finance volunteers</option></select></div>
-            <div class="fgp"><div class="fgl">Message</div><textarea class="fgi" rows="4" placeholder="Type your message…" style="resize:none;width:100%"></textarea></div>
-            <div style="display:flex;gap:6px"><button class="bp2" style="flex:1;justify-content:center"><i class="ti ti-send" aria-hidden="true"></i> Send now</button><button class="bo2"><i class="ti ti-clock" aria-hidden="true"></i> Schedule</button></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- WELLNESS -->
-      <div id="p-wel" class="hidden">
-        <div class="ph"><span class="ph2">Pastoral wellness account</span><button class="bgd"><i class="ti ti-file-plus" aria-hidden="true"></i> Submit wellness request</button></div>
-        <div class="ab"><i class="ti ti-alert-triangle" style="color:var(--go);font-size:15px" aria-hidden="true"></i><span class="at"><strong>Burnout risk — HIGH:</strong> Rev. Kariuki scores 78/100 on emotional exhaustion. Sabbatical scheduling recommended within 30 days.</span></div>
-        <div class="c3">
-          <div class="sc"><div class="sl">Wellness fund balance</div><div class="sv">KES 92,400</div><div class="su">↑ KES 45K deposited May</div></div>
-          <div class="sc"><div class="sl">Sabbaticals taken — 2026</div><div class="sv">0 / 2</div><div class="su dn">0 taken — overdue</div></div>
-          <div class="sc"><div class="sl">Last burnout score</div><div class="sv">68 / 100</div><div class="su dn">Moderate–high risk</div></div>
-        </div>
-        <div class="c2">
-          <div class="card">
-            <div class="ct"><i class="ti ti-clipboard-check" aria-hidden="true"></i> Burnout assessment survey</div>
-            <div style="font-size:10px;color:var(--ts);margin-bottom:8px">Pastoral adaptation of the Maslach Burnout Inventory</div>
-            <div class="sq"><div class="sqt">1. How often do you feel emotionally drained by your ministry work?</div><div class="sr2" id="q1"><div class="sb" onclick="qs('q1',0)">0</div><div class="sb on" onclick="qs('q1',1)">1</div><div class="sb" onclick="qs('q1',2)">2</div><div class="sb" onclick="qs('q1',3)">3</div><div class="sb" onclick="qs('q1',4)">4</div><div class="sb" onclick="qs('q1',5)">5</div></div><div class="se"><span>Never</span><span>Every day</span></div></div>
-            <div class="sq"><div class="sqt">2. Does your ministry feel meaningfully impactful?</div><div class="sr2" id="q2"><div class="sb" onclick="qs('q2',0)">0</div><div class="sb" onclick="qs('q2',1)">1</div><div class="sb" onclick="qs('q2',2)">2</div><div class="sb on" onclick="qs('q2',3)">3</div><div class="sb" onclick="qs('q2',4)">4</div><div class="sb" onclick="qs('q2',5)">5</div></div><div class="se"><span>Not at all</span><span>Deeply meaningful</span></div></div>
-            <div class="sq"><div class="sqt">3. How adequate is your current rest and recovery time?</div><div class="sr2" id="q3"><div class="sb on" onclick="qs('q3',0)">0</div><div class="sb" onclick="qs('q3',1)">1</div><div class="sb" onclick="qs('q3',2)">2</div><div class="sb" onclick="qs('q3',3)">3</div><div class="sb" onclick="qs('q3',4)">4</div><div class="sb" onclick="qs('q3',5)">5</div></div><div class="se"><span>Completely inadequate</span><span>Fully adequate</span></div></div>
-            <button class="bp2" style="width:100%;justify-content:center;margin-top:4px"><i class="ti ti-send" aria-hidden="true"></i> Submit assessment</button>
-          </div>
-          <div class="card">
-            <div class="ct"><i class="ti ti-beach" aria-hidden="true"></i> Sabbatical scheduling</div>
-            <div style="background:#f0fdf4;border-radius:0;border-left:3px solid #16a34a;padding:8px 10px;margin-bottom:8px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0"><div style="font-size:11px;font-weight:500;color:#166534">Recommended: 2-week sabbatical — June 2026</div><div style="font-size:10px;color:var(--ts);margin-top:1px">Based on 8-month gap since last rest period</div></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px"><div class="fgp"><div class="fgl">Start date</div><input type="date" class="fgi" value="2026-06-15"></div><div class="fgp"><div class="fgl">End date</div><input type="date" class="fgi" value="2026-06-29"></div></div>
-            <div class="fgp"><div class="fgl">Cover pastor</div><select class="fgi"><option>Rev. Mwangi Njoroge</option><option>Pastor Grace Wambui</option></select></div>
-            <div style="margin-top:8px;padding-top:8px;border-top:0.5px solid var(--bd)">
-              <div class="ct" style="margin-bottom:6px"><i class="ti ti-receipt" aria-hidden="true"></i> Wellness fund usage</div>
-              <div class="fr"><span style="font-size:11px;color:var(--ts)">June retreat booking</span><span class="fa ot">- KES 38,000</span></div>
-              <div class="fr"><span style="font-size:11px;color:var(--ts)">Travel allowance</span><span class="fa ot">- KES 12,000</span></div>
-              <div class="fr"><span style="font-size:11px;color:var(--ts)">Remaining balance</span><span class="fa">KES 42,400</span></div>
-            </div>
-            <button class="bgd" style="width:100%;justify-content:center;margin-top:8px"><i class="ti ti-calendar-plus" aria-hidden="true"></i> Request sabbatical approval</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- COUNSELING -->
-      <div id="p-cou" class="hidden">
-        <div class="ph"><span class="ph2">Pastoral counseling</span><button class="bp2"><i class="ti ti-plus" aria-hidden="true"></i> Book session</button></div>
-        <div style="background:var(--bl);border:0.5px solid var(--bd);border-radius:0;border-left:3px solid var(--br);padding:8px 12px;margin-bottom:12px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;display:flex;align-items:center;gap:8px"><i class="ti ti-lock" style="color:var(--br);font-size:14px" aria-hidden="true"></i><span style="font-size:11px;color:var(--br)"><strong>Confidential:</strong> Records restricted to assigned counselor and senior pastor only. All access is audit-logged per KDPA 2019.</span></div>
-        <div class="c2">
-          <div class="card">
-            <div class="ct"><i class="ti ti-calendar-time" aria-hidden="true"></i> Upcoming sessions</div>
-            <div class="cc"><div style="font-size:11px;font-weight:500;color:var(--tx)">— Name withheld —</div><div style="font-size:10px;color:var(--ts);margin-top:1px">Fri May 30 · 10:00 AM · Grief & bereavement<br>Counselor: Sis. Mary Achieng</div><span style="float:right"><span class="pill pb2">Confirmed</span></span></div>
-            <div class="cc"><div style="font-size:11px;font-weight:500;color:var(--tx)">— Name withheld —</div><div style="font-size:10px;color:var(--ts);margin-top:1px">Fri May 30 · 2:00 PM · Marital counseling<br>Counselor: Rev. Kariuki</div><span style="float:right"><span class="pill pa">Pending</span></span></div>
-            <div class="cc" style="border-left-color:var(--bp)"><div style="font-size:11px;font-weight:500;color:var(--tx)">— Name withheld —</div><div style="font-size:10px;color:var(--ts);margin-top:1px">Mon Jun 2 · 11:00 AM · Crisis support<br>Counselor: Bro. Daniel Mwenda</div><span style="float:right"><span class="pill pr">Urgent</span></span></div>
-          </div>
-          <div class="card">
-            <div class="ct"><i class="ti ti-chart-pie" aria-hidden="true"></i> Session overview — May</div>
-            <div class="bw"><div class="bl2"><span>Marital</span><span>12 sessions</span></div><div class="bt"><div class="bf" style="width:60%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Grief & bereavement</span><span>8 sessions</span></div><div class="bt"><div class="bf pk" style="width:40%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Youth & family</span><span>9 sessions</span></div><div class="bt"><div class="bf gd" style="width:45%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Financial stress</span><span>6 sessions</span></div><div class="bt"><div class="bf gr" style="width:30%"></div></div></div>
-            <div class="bw"><div class="bl2"><span>Crisis / urgent</span><span>3 sessions</span></div><div class="bt"><div class="bf pk" style="width:15%"></div></div></div>
-            <div style="margin-top:8px;font-size:10px;color:var(--ts);padding:7px;background:var(--bgs);border-radius:var(--border-radius-md)"><i class="ti ti-shield-lock" style="color:var(--br)" aria-hidden="true"></i> All notes encrypted at rest. Follow-up reminders auto-sent 48hrs post-session.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SERVICE -->
-      <div id="p-svc" class="hidden">
-        <div class="ph"><span class="ph2">Church service programming</span><button class="bp2"><i class="ti ti-plus" aria-hidden="true"></i> Plan service</button></div>
-        <div class="c2">
-          <div class="card">
-            <div class="ct"><i class="ti ti-calendar-event" aria-hidden="true"></i> Sunday June 1 — main service</div>
-            <div class="si2"><div class="stm">8:45 AM</div><div><div class="stit">Worship set</div><div class="ssub">Worship Team A · Aisha Mohamed (lead) · 4 songs</div></div></div>
-            <div class="si2"><div class="stm">9:20 AM</div><div><div class="stit">Announcements & offering</div><div class="ssub">Dea. James Mwangi · M-Pesa Till #1234</div></div></div>
-            <div class="si2"><div class="stm">9:35 AM</div><div><div class="stit">Scripture reading</div><div class="ssub">Psalm 23 · Reader: Sister Grace Njoroge</div></div></div>
-            <div class="si2"><div class="stm">9:45 AM</div><div><div class="stit">Sermon</div><div class="ssub">"Shepherds who rest" · Rev. Samuel Kariuki</div></div></div>
-            <div class="si2"><div class="stm">10:40 AM</div><div><div class="stit">Closing prayer & benediction</div><div class="ssub">Rev. Kariuki · Livestream ends</div></div></div>
-          </div>
-          <div class="card">
-            <div class="ct"><i class="ti ti-users-group" aria-hidden="true"></i> Duty roster — June 1</div>
-            <div class="mr"><div class="ma" style="background:#dcfce7;color:#166534">AM</div><div><div class="mn">Aisha Mohamed</div><div class="ms">Worship lead</div></div><span class="mb bac">Confirmed</span></div>
-            <div class="mr"><div class="ma" style="background:#dbeafe;color:#1d4ed8">JM</div><div><div class="mn">James Mwangi</div><div class="ms">Offering coordinator</div></div><span class="mb bac">Confirmed</span></div>
-            <div class="mr"><div class="ma" style="background:var(--gl);color:#7a4f00">PO</div><div><div class="mn">Peter Otieno</div><div class="ms">Sound & livestream</div></div><span class="mb bnw">Pending</span></div>
-            <div class="mr"><div class="ma" style="background:var(--bl);color:var(--br)">RN</div><div><div class="mn">Ruth Njoroge</div><div class="ms">Children's church</div></div><span class="mb bac">Confirmed</span></div>
-            <div style="margin-top:8px;padding:7px;background:var(--bgs);border-radius:var(--border-radius-md);font-size:10px;color:var(--ts)"><i class="ti ti-send" style="color:var(--br)" aria-hidden="true"></i> Service reminders auto-sent to all volunteers — Sunday 7AM SMS scheduled</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECTS -->
-      <div id="p-prj" class="hidden">
-        <div class="ph"><span class="ph2">Project management</span><button class="bp2"><i class="ti ti-plus" aria-hidden="true"></i> New project</button></div>
-        <div class="c3">
-          <div class="sc"><div class="sl">Active projects</div><div class="sv">7</div><div class="su">3 on track · 4 need attention</div></div>
-          <div class="sc"><div class="sl">Tasks completed</div><div class="sv">84%</div><div class="su">↑ 6% this month</div></div>
-          <div class="sc"><div class="sl">Budget utilised</div><div class="sv">KES 411K</div><div class="su">of KES 620K allocated</div></div>
-        </div>
-        <div class="c2">
-          <div class="card">
-            <div class="ct"><i class="ti ti-checklist" aria-hidden="true"></i> Active projects</div>
-            <div class="pc"><div class="ptit">Kibera community outreach — phase 2</div><div class="pmet">Lead: Dea. Mwangi · Due: Jun 30 · 8 tasks</div><div class="pb"><div class="pf" style="width:72%"></div></div><div class="pp">72% complete</div></div>
-            <div class="pc"><div class="ptit">Sanctuary renovation fund</div><div class="pmet">Lead: Sis. Kamau · Due: Aug 15 · 12 tasks</div><div class="pb"><div class="pf" style="width:38%;background:var(--go)"></div></div><div class="pp">38% complete — behind schedule</div></div>
-            <div class="pc"><div class="ptit">Youth camp 2026 — Naivasha</div><div class="pmet">Lead: Bro. Otieno · Due: Jul 5 · 6 tasks</div><div class="pb"><div class="pf" style="width:90%;background:#16a34a"></div></div><div class="pp">90% complete — on track</div></div>
-            <div class="pc"><div class="ptit">Pastoral wellness retreat planning</div><div class="pmet">Lead: Admin office · Due: Jun 15 · 5 tasks</div><div class="pb"><div class="pf" style="width:55%;background:var(--bp)"></div></div><div class="pp">55% complete</div></div>
-          </div>
-          <div class="card">
-            <div class="ct"><i class="ti ti-list-check" aria-hidden="true"></i> Task board — Kibera project</div>
-            <div style="font-size:9px;font-weight:500;color:var(--ts);margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px">To do</div>
-            <div style="background:var(--bgs);border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx);margin-bottom:3px">Procure food supplies for 300 families</div>
-            <div style="background:var(--bgs);border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx);margin-bottom:7px">Coordinate volunteer transport</div>
-            <div style="font-size:9px;font-weight:500;color:var(--bp);margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px">In progress</div>
-            <div style="background:var(--bl);border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx);margin-bottom:7px">Medical camp — Kenyatta Hospital coordination</div>
-            <div style="font-size:9px;font-weight:500;color:#16a34a;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px">Done</div>
-            <div style="background:#dcfce7;border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx);margin-bottom:3px">Community needs assessment ✓</div>
-            <div style="background:#dcfce7;border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx);margin-bottom:3px">Budget approval from finance committee ✓</div>
-            <div style="background:#dcfce7;border-radius:var(--border-radius-md);padding:6px 9px;font-size:11px;color:var(--tx)">MOU signed — World Vision Kenya ✓</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- KNOWLEDGE BASE -->
-      <div id="p-kb" class="hidden">
-        <div class="ph"><span class="ph2">Knowledge base</span><button class="bo2"><i class="ti ti-search" aria-hidden="true"></i> Search resources</button></div>
-        <div class="c3">
-          <div class="sc"><div class="sl">Total resources</div><div class="sv">234</div><div class="su">12 added this month</div></div>
-          <div class="sc"><div class="sl">Video courses</div><div class="sv">18</div><div class="su">3 in progress</div></div>
-          <div class="sc"><div class="sl">Downloads — May</div><div class="sv">1,092</div><div class="su">↑ 24% vs April</div></div>
-        </div>
-        <div class="c2">
-          <div class="card">
-            <div class="ct"><i class="ti ti-flame" style="color:var(--bp)" aria-hidden="true"></i> Burnout prevention</div>
-            <div class="kbc"><div class="kbi"><i class="ti ti-file-text" aria-hidden="true"></i></div><div><div class="kbt">Understanding burnout — pastoral MBI guide</div><div class="kbm">Article · 8 min · Care for Shepherds</div></div></div>
-            <div class="kbc"><div class="kbi" style="background:var(--gl);color:#7a4f00"><i class="ti ti-player-play" aria-hidden="true"></i></div><div><div class="kbt">Rest as ministry practice — video series (4 parts)</div><div class="kbm">Video · 2h 14min · Leadership development</div></div></div>
-            <div class="kbc"><div class="kbi" style="background:#dcfce7;color:#166534"><i class="ti ti-download" aria-hidden="true"></i></div><div><div class="kbt">Pastoral wellness planning toolkit 2026</div><div class="kbm">PDF · 42 pages · Downloadable</div></div></div>
-            <div class="kbc"><div class="kbi" style="background:#fde8e8;color:#991b1b"><i class="ti ti-alert-circle" aria-hidden="true"></i></div><div><div class="kbt">Recognising crisis burnout — when to seek help</div><div class="kbm">Guide · Counseling dept · Updated Mar 2026</div></div></div>
-          </div>
-          <div class="card">
-            <div class="ct"><i class="ti ti-book" aria-hidden="true"></i> Leadership development</div>
-            <div class="kbc"><div class="kbi" style="background:#f3e8ff;color:#7c3aed"><i class="ti ti-certificate" aria-hidden="true"></i></div><div><div class="kbt">Church administration fundamentals — certificate</div><div class="kbm">Course · 6 modules · Self-paced · 147 enrolled</div></div></div>
-            <div class="kbc"><div class="kbi"><i class="ti ti-file-text" aria-hidden="true"></i></div><div><div class="kbt">Financial accountability for church leaders</div><div class="kbm">Article · 12 min · Finance department</div></div></div>
-            <div class="kbc"><div class="kbi" style="background:var(--gl);color:#7a4f00"><i class="ti ti-player-play" aria-hidden="true"></i></div><div><div class="kbt">Counseling skills for pastoral ministry</div><div class="kbm">Video · 55 min · Counseling guide series</div></div></div>
-            <div class="kbc"><div class="kbi" style="background:#dcfce7;color:#166534"><i class="ti ti-download" aria-hidden="true"></i></div><div><div class="kbt">Sabbatical planning guide for African pastors</div><div class="kbm">PDF · 18 pages · Care for Shepherds · Free</div></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- DONORS -->
-      <div id="p-don" class="hidden">
-        <div class="ph"><span class="ph2">Donors & partners</span><button class="bp2"><i class="ti ti-plus" aria-hidden="true"></i> Add donor</button></div>
-        <div class="sg">
-          <div class="sc"><div class="sl">Total donors</div><div class="sv">87</div><div class="su">12 recurring donors</div></div>
-          <div class="sc"><div class="sl">Total raised — 2026</div><div class="sv">KES 1.2M</div><div class="su">↑ 18% vs 2025</div></div>
-          <div class="sc"><div class="sl">Active campaigns</div><div class="sv">3</div><div class="su">Sanctuary, Wellness, Outreach</div></div>
-          <div class="sc"><div class="sl">Partnership MoUs</div><div class="sv">5</div><div class="su">World Vision, ACK + 3</div></div>
-        </div>
-        <div class="c2">
-          <div class="card">
-            <div class="ct"><i class="ti ti-heart-handshake" aria-hidden="true"></i> Top donors — 2026</div>
-            <div class="dr"><div class="ma" style="background:var(--bl);color:var(--br)">AF</div><div style="flex:1"><div class="mn">ACK Foundation</div><div class="ms">Institutional partner · Recurring</div></div><span style="font-weight:500;color:var(--br);font-size:11px">KES 450,000</span></div>
-            <div class="dr"><div class="ma" style="background:#dcfce7;color:#166534">WV</div><div style="flex:1"><div class="mn">World Vision Kenya</div><div class="ms">NGO partner · Project-based</div></div><span style="font-weight:500;color:var(--br);font-size:11px">KES 280,000</span></div>
-            <div class="dr"><div class="ma">JK</div><div style="flex:1"><div class="mn">James Kamau</div><div class="ms">Individual · Monthly pledge</div></div><span style="font-weight:500;color:var(--br);font-size:11px">KES 120,000</span></div>
-            <div class="dr"><div class="ma" style="background:var(--gl);color:#7a4f00">DU</div><div style="flex:1"><div class="mn">Daystar University — DRICE</div><div class="ms">Academic partner · Innovation grant</div></div><span style="font-weight:500;color:var(--br);font-size:11px">KES 250,000</span></div>
-            <div class="dr"><div class="ma" style="background:var(--bl);color:var(--bp)">SN</div><div style="flex:1"><div class="mn">Sarah Njuguna</div><div class="ms">Individual · One-off gift</div></div><span style="font-weight:500;color:var(--br);font-size:11px">KES 85,000</span></div>
-          </div>
-          <div class="card">
-            <div class="ct"><i class="ti ti-target" aria-hidden="true"></i> Campaign progress</div>
-            <div class="pc"><div class="ptit">Sanctuary renovation fund</div><div class="pmet">Target: KES 800K · Raised: KES 412K</div><div class="pb"><div class="pf" style="width:52%"></div></div><div class="pp">52% · Deadline Aug 2026</div></div>
-            <div class="pc"><div class="ptit">Pastoral wellness endowment</div><div class="pmet">Target: KES 500K · Raised: KES 387K</div><div class="pb"><div class="pf" style="width:77%;background:#16a34a"></div></div><div class="pp">77% — nearly there!</div></div>
-            <div class="pc"><div class="ptit">Kibera outreach phase 2</div><div class="pmet">Target: KES 200K · Raised: KES 198K</div><div class="pb"><div class="pf" style="width:99%;background:#16a34a"></div></div><div class="pp">99% — essentially fully funded ✓</div></div>
-            <div style="margin-top:8px;padding:7px;background:#f0fdf4;border-radius:var(--border-radius-md);font-size:10px;color:#166534"><i class="ti ti-credit-card" aria-hidden="true"></i> Online donation portal active · M-Pesa Paybill #098765 · Receipts auto-generated</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ANALYTICS -->
-      <div id="p-ana" class="hidden">
-        <div class="ph"><span class="ph2">Analytics & reporting</span><button class="bp2"><i class="ti ti-download" aria-hidden="true"></i> Export report</button></div>
-        <div class="kpi">
-          <div class="kb2"><div class="kn">1,247</div><div class="kl">Total members</div><div style="font-size:10px;color:#16a34a">↑ 12% MoM</div></div>
-          <div class="kb2"><div class="kn">94%</div><div class="kl">Avg. attendance</div><div style="font-size:10px;color:#16a34a">↑ 3pts this quarter</div></div>
-          <div class="kb2"><div class="kn">KES 1.2M</div><div class="kl">YTD giving</div><div style="font-size:10px;color:#16a34a">↑ 18% vs 2025</div></div>
-          <div class="kb2"><div class="kn">68/100</div><div class="kl">Pastoral health score</div><div style="font-size:10px;color:var(--bp)">↓ Needs attention</div></div>
-          <div class="kb2"><div class="kn">38</div><div class="kl">Counseling sessions — May</div><div style="font-size:10px;color:#16a34a">↑ 9 vs April</div></div>
-          <div class="kb2"><div class="kn">84%</div><div class="kl">Project completion</div><div style="font-size:10px;color:#16a34a">↑ 6pts this month</div></div>
-        </div>
-        <div class="c2">
-          <div class="card">
-            <div class="ct"><i class="ti ti-trending-up" aria-hidden="true"></i> Membership growth — 2026</div>
-            <div class="mc" style="height:52px"><div class="bc" style="height:60%"></div><div class="bc" style="height:65%"></div><div class="bc" style="height:68%"></div><div class="bc" style="height:72%"></div><div class="bc" style="height:78%"></div><div class="bc" style="height:83%"></div><div class="bc" style="height:80%"></div><div class="bc" style="height:88%"></div><div class="bc" style="height:85%"></div><div class="bc" style="height:92%"></div><div class="bc" style="height:96%"></div><div class="bc" style="height:100%"></div></div>
-            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--ts);margin-top:2px;margin-bottom:10px"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
-            <div class="ct" style="margin-bottom:6px"><i class="ti ti-heart" style="color:var(--bp)" aria-hidden="true"></i> Burnout risk trend</div>
-            <div class="mc"><div class="bc rd" style="height:35%"></div><div class="bc rd" style="height:42%"></div><div class="bc rd" style="height:50%"></div><div class="bc rd" style="height:55%"></div><div class="bc rd" style="height:60%"></div><div class="bc rd" style="height:67%"></div><div class="bc rd" style="height:64%"></div><div class="bc rd" style="height:71%"></div><div class="bc rd" style="height:68%"></div><div class="bc rd" style="height:74%"></div><div class="bc rd" style="height:70%"></div><div class="bc rd" style="height:78%"></div></div>
-            <div style="font-size:10px;color:var(--bp);margin-top:3px"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Burnout risk trending upward — sabbatical intervention recommended</div>
-          </div>
-          <div class="card">
-            <div class="ct"><i class="ti ti-file-analytics" aria-hidden="true"></i> Report export centre</div>
-            <div style="display:flex;flex-direction:column;gap:6px">
-              <div class="cb"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Financial report — May 2026</div><div style="font-size:10px;color:var(--ts)">PDF + Excel · Transactions, budget, M-Pesa</div></div><button class="bo2" style="font-size:10px;padding:4px 8px"><i class="ti ti-download" aria-hidden="true"></i> Export</button></div>
-              <div class="cb"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Membership & attendance report</div><div style="font-size:10px;color:var(--ts)">PDF · Member growth, attendance trends</div></div><button class="bo2" style="font-size:10px;padding:4px 8px"><i class="ti ti-download" aria-hidden="true"></i> Export</button></div>
-              <div class="cb"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Pastoral wellness report — Q2 2026</div><div style="font-size:10px;color:var(--ts)">Confidential PDF · Burnout index, fund usage</div></div><button class="bo2" style="font-size:10px;padding:4px 8px"><i class="ti ti-download" aria-hidden="true"></i> Export</button></div>
-              <div class="cb"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Donor & campaign analytics</div><div style="font-size:10px;color:var(--ts)">Excel · Donor records, campaign progress</div></div><button class="bo2" style="font-size:10px;padding:4px 8px"><i class="ti ti-download" aria-hidden="true"></i> Export</button></div>
-              <div class="cb"><div><div style="font-size:11px;font-weight:500;color:var(--tx)">Project progress report</div><div style="font-size:10px;color:var(--ts)">PDF · All active projects, milestones, budget</div></div><button class="bo2" style="font-size:10px;padding:4px 8px"><i class="ti ti-download" aria-hidden="true"></i> Export</button></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </div>
-  </div>
-</div>
 
-<script>
-const titles={dash:'Dashboard',mem:'Member management',fin:'Financial management',com:'Communication centre',wel:'Pastoral wellness account',cou:'Pastoral counseling',svc:'Service programming',prj:'Project management',kb:'Knowledge base',don:'Donors & partners',ana:'Analytics & reporting'};
-function go(id,el){
-  document.querySelectorAll('[id^="p-"]').forEach(p=>{p.className='hidden'});
-  document.getElementById('p-'+id).className='show';
-  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
-  el.classList.add('on');
-  document.getElementById('ttl').textContent=titles[id];
-}
-function qs(qid,val){
-  document.getElementById(qid).querySelectorAll('.sb').forEach((b,i)=>b.classList.toggle('on',i===val));
-}
-</script>
+    <script>
+      const PWD = "cfs2026admin";
+      let isAdmin = false,
+        panelCb = null;
+
+      const DEF = {
+        projectTitle: "Care for Shepherds — Project Master Plan",
+        projectSub:
+          "Pastoral Care & Church Operations SaaS · June 10 → July 1, 2026 · 4 weeks to working prototype",
+        timelineTitle: "Visual Timeline",
+        timelineSub: "Jun 10 – July 1, 2026 · Colour = team member",
+        stackTitle: "Tech Stack",
+        stackSub: "Django 5 + DRF + Next.js 14 — the confirmed recommendation",
+        stats: [
+          {
+            label: "Weeks to prototype",
+            value: "4",
+            color: "blue",
+            icon: "ti-calendar",
+          },
+          { label: "Developers", value: "4", color: "teal", icon: "ti-users" },
+          {
+            label: "SRS modules (5 MVP)",
+            value: "11",
+            color: "gold",
+            icon: "ti-puzzle",
+          },
+        ],
+        team: [
+          { name: "Lead", role: "Project Lead", color: "lead" },
+          { name: "Brian", role: "Frontend", color: "fe" },
+          { name: "Elvis", role: "Frontend", color: "fe" },
+          { name: "Sam", role: "Backend", color: "be" },
+          { name: "Humphrey", role: "Backend", color: "be" },
+        ],
+        progress: [
+          {
+            label: "Frontend progress",
+            pct: 20,
+            color: "var(--blue)",
+            note: "Design phase — Figma in progress",
+          },
+          {
+            label: "Backend progress",
+            pct: 10,
+            color: "var(--teal)",
+            note: "Architecture planning phase",
+          },
+        ],
+        phases: [
+          {
+            week: "W1",
+            dates: "Jun 9 -12",
+            phase: "Design & Architecture",
+            focus: "All — Figma, ERD, API contracts",
+            milestone: "Design freeze + DB schema",
+            badge: "bgray",
+          },
+          {
+            week: "W2",
+            dates: "Jun 15–19",
+            phase: "Foundation Build",
+            focus: "BE: Auth, tenancy · FE: Shell, routing",
+            milestone: "Auth live, Next.js deployed",
+            badge: "bblue",
+          },
+          {
+            week: "W3",
+            dates: "Jun 22–26",
+            phase: "Core Modules Sprint 1",
+            focus: "Members, Finance, Counseling",
+            milestone: "3 modules end-to-end",
+            badge: "bblue",
+          },
+          {
+            week: "W4",
+            dates: "Jun 29–Jul 3",
+            phase: "Core Modules Sprint 2",
+            focus: "Comms, Wellness, M-Pesa",
+            milestone: "6 modules + comms",
+            badge: "bgold",
+          },
+          {
+            week: "W5",
+            dates: "Jun 26–Jul 1",
+            phase: "Integration & Demo",
+            focus: "QA, polish, demo prep",
+            milestone: "Working prototype demo",
+            badge: "bteal",
+          },
+        ],
+        tl: [
+          {
+            label: "Figma Design",
+            ml: 0,
+            w: 36,
+            bg: "#B5D4F4",
+            fg: "#0C447C",
+            text: "Brian + Elvis",
+          },
+          {
+            label: "ERD + Schema",
+            ml: 0,
+            w: 20,
+            bg: "#9FE1CB",
+            fg: "#085041",
+            text: "Sam + Humphrey",
+          },
+          {
+            label: "API Contracts",
+            ml: 0,
+            w: 28,
+            bg: "#D3D1C7",
+            fg: "#2C2C2A",
+            text: "All team",
+          },
+          {
+            label: "Django Setup",
+            ml: 20,
+            w: 18,
+            bg: "#5DCAA5",
+            fg: "#085041",
+            text: "Sam",
+          },
+          {
+            label: "Multi-tenancy",
+            ml: 20,
+            w: 18,
+            bg: "#1D9E75",
+            fg: "#E1F5EE",
+            text: "Humphrey",
+          },
+          {
+            label: "Auth + RBAC",
+            ml: 20,
+            w: 18,
+            bg: "#5DCAA5",
+            fg: "#085041",
+            text: "Sam",
+          },
+          {
+            label: "Next.js Shell",
+            ml: 20,
+            w: 22,
+            bg: "#85B7EB",
+            fg: "#0C447C",
+            text: "Brian",
+          },
+          {
+            label: "Member Module",
+            ml: 40,
+            w: 20,
+            bg: "#5DCAA5",
+            fg: "#085041",
+            text: "Humphrey",
+          },
+          {
+            label: "Finance Module",
+            ml: 40,
+            w: 20,
+            bg: "#1D9E75",
+            fg: "#E1F5EE",
+            text: "Sam",
+          },
+          {
+            label: "Member UI",
+            ml: 40,
+            w: 22,
+            bg: "#85B7EB",
+            fg: "#0C447C",
+            text: "Elvis",
+          },
+          {
+            label: "Finance UI",
+            ml: 44,
+            w: 22,
+            bg: "#378ADD",
+            fg: "#E6F1FB",
+            text: "Brian",
+          },
+          {
+            label: "Counseling API",
+            ml: 60,
+            w: 18,
+            bg: "#5DCAA5",
+            fg: "#085041",
+            text: "Sam",
+          },
+          {
+            label: "Communication",
+            ml: 60,
+            w: 18,
+            bg: "#1D9E75",
+            fg: "#E1F5EE",
+            text: "Humphrey",
+          },
+          {
+            label: "M-Pesa",
+            ml: 76,
+            w: 14,
+            bg: "#0F6E56",
+            fg: "#E1F5EE",
+            text: "Sam",
+          },
+          {
+            label: "QA + Polish",
+            ml: 80,
+            w: 18,
+            bg: "#ED93B1",
+            fg: "#72243E",
+            text: "All",
+          },
+          {
+            label: "Demo Prep",
+            ml: 88,
+            w: 12,
+            bg: "#EF9F27",
+            fg: "#412402",
+            text: "Lead",
+          },
+        ],
+        milestones: [
+          {
+            date: "May 29 · Day 1",
+            title: "Kickoff",
+            desc: "GitHub org created. Linear workspace live. All 4 devs onboarded. Figma file created. Docker Compose skeleton committed.",
+            status: "done",
+          },
+          {
+            date: "Jun 4 · End W1",
+            title: "Design freeze",
+            desc: "Figma screens complete for all 5 MVP modules. ERD approved. API contracts written for Auth + Members. Docker Compose runs on all machines.",
+            status: "active",
+          },
+          {
+            date: "Jun 11 · End W2",
+            title: "Auth live + First mentor check-in",
+            desc: "Auth system running (register, login, roles, JWT). Next.js routing + design system deployed to Vercel staging. First mentor meeting held.",
+            status: "pending",
+          },
+          {
+            date: "Jun 18 · End W3",
+            title: "Core modules 1 complete",
+            desc: "Member management, attendance, and finance modules working end-to-end. All devs have merged at least 2 PRs.",
+            status: "pending",
+          },
+          {
+            date: "Jun 25 · End W4",
+            title: "Core modules 2 + Second mentor check-in",
+            desc: "Communication (SMS/email), counseling booking, and pastoral wellness functional. M-Pesa sandbox integrated.",
+            status: "pending",
+          },
+          {
+            date: "Jul 1 · Demo Day",
+            title: "Working prototype demo",
+            desc: "Full stakeholder demo of all 5 MVP modules. Data seeded, presentation-ready. Roadmap for next 3 months shared.",
+            status: "pending",
+          },
+        ],
+        sprints: [
+          {
+            week: "W1",
+            label: "May 29–Jun 4",
+            phase: "Design & Architecture",
+            color: "#888780",
+            tasks: [
+              {
+                person: "Lead",
+                role: "lead",
+                name: "GitHub org + Linear + Notion setup",
+                desc: "Create org, repos, branch protection, invite all devs, set up Linear sprint board, create Notion workspace.",
+                del: "All tools running, team onboarded",
+              },
+              {
+                person: "Brian",
+                role: "fe",
+                name: "Figma: Design system + auth + dashboard",
+                desc: "Color palette, typography, spacing tokens. Auth screens (login, register, MFA). Dashboard shell + navigation.",
+                del: "Figma file shared with team",
+              },
+              {
+                person: "Moses",
+                role: "fe",
+                name: "Figma: Member + Finance + Counseling screens",
+                desc: "Member list, profile, add form. Finance transaction list, budget overview. Counseling calendar + notes form.",
+                del: "Figma screens for all 3 modules",
+              },
+              {
+                person: "Sam",
+                role: "be",
+                name: "Full ERD + Auth API contract doc",
+                desc: "All 12 core entities in dbdiagram.io. API contract document for Auth + Members endpoints in Notion.",
+                del: "ERD link + API contract v1 in Notion",
+              },
+              {
+                person: "Humphrey",
+                role: "be",
+                name: "Multi-tenancy ADR + entity tables",
+                desc: "Research django-tenants fully. Write Architecture Decision Record. Draft Finance + Counseling entity field definitions.",
+                del: "ADR doc in Notion",
+              },
+            ],
+          },
+          {
+            week: "W2",
+            label: "Jun 5–11",
+            phase: "Foundation Build",
+            color: "#378ADD",
+            tasks: [
+              {
+                person: "Brian",
+                role: "fe",
+                name: "Next.js scaffold + auth UI",
+                desc: "Scaffold Next.js 14 app. Set up Tailwind + shadcn/ui. Build auth pages. Set up NextAuth.",
+                del: "Auth UI deployed to Vercel preview",
+              },
+              {
+                person: "Moses",
+                role: "fe",
+                name: "App shell: sidebar, topbar, layout",
+                desc: "Build shared layout (sidebar, topbar, breadcrumbs). Dashboard skeleton with placeholder cards.",
+                del: "App shell running with navigation",
+              },
+              {
+                person: "Sam",
+                role: "be",
+                name: "Django setup + Auth APIs",
+                desc: "Init Django project, Docker Compose, PostgreSQL. Build User model + auth endpoints (register, login, refresh).",
+                del: "POST /api/auth/register + /login live",
+              },
+              {
+                person: "Humphrey",
+                role: "be",
+                name: "django-tenants integration",
+                desc: "Integrate django-tenants, create Church tenant model, set up tenant middleware, write onboarding flow.",
+                del: "Multi-tenant schema working in dev",
+              },
+            ],
+          },
+          {
+            week: "W3",
+            label: "Jun 12–18",
+            phase: "Core Modules Sprint 1",
+            color: "#378ADD",
+            tasks: [
+              {
+                person: "Brian",
+                role: "fe",
+                name: "Member UI: list, profile, attendance",
+                desc: "Member list page, profile, add/edit form, attendance table. Wire to API with React Query.",
+                del: "Member CRUD fully functional in UI",
+              },
+              {
+                person: "Moses",
+                role: "fe",
+                name: "Finance UI: transactions, budget, receipt",
+                desc: "Transaction list, add form, budget overview, receipt generator, income vs expense charts.",
+                del: "Finance UI wired to API",
+              },
+              {
+                person: "Sam",
+                role: "be",
+                name: "Finance API",
+                desc: "Transactions, budgets, expense categories, reports endpoint, PDF receipt generation (WeasyPrint).",
+                del: "Finance endpoints documented + tested",
+              },
+              {
+                person: "Humphrey",
+                role: "be",
+                name: "Member API",
+                desc: "Profiles, families, small groups, attendance, volunteer records. Unit tests with pytest.",
+                del: "Member endpoints documented + tested",
+              },
+            ],
+          },
+          {
+            week: "W4",
+            label: "Jun 19–25",
+            phase: "Core Modules Sprint 2",
+            color: "#EF9F27",
+            tasks: [
+              {
+                person: "Brian",
+                role: "fe",
+                name: "Counseling UI + Pastoral Wellness UI",
+                desc: "Counseling calendar, appointment form, notes view. Wellness account UI, burnout survey form.",
+                del: "Counseling + Wellness screens live",
+              },
+              {
+                person: "Moses",
+                role: "fe",
+                name: "Communication UI + Service Program UI",
+                desc: "Compose announcement, bulk SMS/email sender, event reminders, service scheduler.",
+                del: "Communication + Service UI live",
+              },
+              {
+                person: "Sam",
+                role: "be",
+                name: "M-Pesa integration + Wellness API",
+                desc: "M-Pesa Daraja STK Push + C2B callbacks. Pastoral wellness fund API. Burnout assessment survey API.",
+                del: "M-Pesa sandbox payments working",
+              },
+              {
+                person: "Humphrey",
+                role: "be",
+                name: "Communication API: SMS + email + WhatsApp",
+                desc: "Africa's Talking SMS, Resend email, WhatsApp webhook. Counseling appointments + confidential notes API.",
+                del: "SMS + email sending in staging",
+              },
+            ],
+          },
+          {
+            week: "W5",
+            label: "Jun 26–Jul 1",
+            phase: "Integration, QA & Demo",
+            color: "#1D9E75",
+            tasks: [
+              {
+                person: "Lead",
+                role: "lead",
+                name: "Demo prep + seed data + stakeholder deck",
+                desc: "Prepare demo script. Seed 2 sample churches. Write stakeholder slide deck. Coordinate final deploy.",
+                del: "Demo-ready environment July 1",
+              },
+              {
+                person: "Brian",
+                role: "fe",
+                name: "Bug fixes + polish",
+                desc: "Fix QA issues. Polish animations, loading states, empty states. All 5 modules navigable without error.",
+                del: "Zero critical bugs in demo flow",
+              },
+              {
+                person: "Moses",
+                role: "fe",
+                name: "Responsive + accessibility + Lighthouse",
+                desc: "Cross-browser + mobile responsive checks. Accessibility pass. 404/error pages. Lighthouse ≥80.",
+                del: "Responsive + accessible UI",
+              },
+              {
+                person: "Sam",
+                role: "be",
+                name: "Production deploy to Railway",
+                desc: "Environment variables, CORS config, rate limiting, database migrations on production.",
+                del: "Backend live on production URL",
+              },
+              {
+                person: "Humphrey",
+                role: "be",
+                name: "Swagger docs + integration tests + backup",
+                desc: "drf-spectacular Swagger at /api/docs/. Integration tests for all critical paths. Data backup setup.",
+                del: "Swagger docs live at /api/docs/",
+              },
+            ],
+          },
+        ],
+        teamRoles: [
+          {
+            name: "Project Lead",
+            role: "lead",
+            items: [
+              "Own the Linear board — write and groom all tickets before each sprint",
+              "Run daily standups (15 min, 9am)",
+              "First reviewer on all PRs — approve within 24h",
+              "Bridge between devs, mentors, and stakeholders",
+              "Track velocity — cut scope not quality if behind",
+              "Maintain master Notion doc (decisions, notes, blockers)",
+              "Prepare demo materials and stakeholder updates",
+            ],
+          },
+          {
+            name: "Elvis — Frontend Lead",
+            role: "fe",
+            items: [
+              "Owns the Figma file and design system (W1)",
+              "Sets up Next.js project structure, shared component library",
+              "Responsible for auth flow, member UI, counseling UI",
+              "Code-reviews Moses PRs",
+              "Enforces consistent UI patterns across the app",
+            ],
+          },
+          {
+            name: "Brian — Frontend Dev",
+            role: "fe",
+            items: [
+              "Designs Figma screens for Finance + Communication (W1)",
+              "Builds shared layout shell, finance UI, communication UI",
+              "Owns responsive design + accessibility pass (W5)",
+              "Raises a PR to Brian for every feature — no direct pushes to main",
+            ],
+          },
+          {
+            name: "Sam — Backend Lead",
+            role: "be",
+            items: [
+              "Owns the ERD and API contract document",
+              "Sets up Django project, Docker Compose, CI pipeline",
+              "Builds Auth, Finance, M-Pesa, Pastoral Wellness APIs",
+              "Code-reviews Humphrey PRs",
+              "Owns production deployment + environment config",
+            ],
+          },
+          {
+            name: "Humphrey — Backend Dev",
+            role: "be",
+            items: [
+              "Owns django-tenants multi-tenancy implementation",
+              "Builds Member, Counseling, Communication APIs",
+              "Integrates Africa's Talking (SMS) + Resend (email)",
+              "Writes Swagger/OpenAPI docs via drf-spectacular (W5)",
+              "Raises a PR to Sam for every feature",
+            ],
+          },
+        ],
+        dod: [
+          "Code reviewed and approved by lead",
+          "Feature works on local + staging environment",
+          "At least one unit/integration test written",
+          "No console errors or lint warnings",
+          "PR description: what changed, how to test, screenshots",
+          "Ticket status updated in Linear",
+        ],
+        meetings: [
+          {
+            type: "standup",
+            title: "Daily standup",
+            time: "Mon–Fri, 9:00 AM",
+            agenda:
+              "Async on Slack: Done / Today / Blocked. Lead reads by 9:30am and addresses blockers before 10am.",
+          },
+          {
+            type: "review",
+            title: "Weekly sprint review + planning",
+            time: "Every Friday, 3:00–4:00 PM",
+            agenda:
+              "30 min: each dev demos the week's work. 30 min: assign next week's tickets, confirm priorities, address scope changes.",
+          },
+          {
+            type: "mentor",
+            title: "Mentor check-in #1",
+            time: "Jun 11 (End W2)",
+            agenda:
+              "Show ERD + architecture. Demo auth flow. Get sign-off on tech stack. Prep: 10-slide deck with architecture, demo, risks, asks.",
+          },
+          {
+            type: "mentor",
+            title: "Mentor check-in #2 + stakeholders",
+            time: "Jun 25 (End W4)",
+            agenda:
+              "Demo 4 working modules live on staging. M-Pesa sandbox status. Preview July 1 demo plan. Collect feedback for W5.",
+          },
+          {
+            type: "mentor",
+            title: "Final prototype demo — Jul 1",
+            time: "Jul 1, 2026",
+            agenda:
+              "Full stakeholder demo of all 5 MVP modules. Data seeded, presentation-ready. Q&A. Roadmap for next 3 months.",
+          },
+        ],
+        slack: [
+          { ch: "#general", desc: "Team-wide announcements" },
+          { ch: "#dev-standup", desc: "Daily async updates" },
+          { ch: "#frontend", desc: "Brian + Moses only" },
+          { ch: "#backend", desc: "Sam + Humphrey only" },
+          { ch: "#pr-reviews", desc: "Auto GitHub PR notifications" },
+          { ch: "#blockers", desc: "Flag anything stuck >4h" },
+          { ch: "#mentor-prep", desc: "Prep notes before mentor meetings" },
+        ],
+        stackFE: [
+          {
+            cat: "Framework",
+            items: [
+              { name: "Next.js 14", desc: "App Router, SSR, API routes" },
+              { name: "Tailwind + shadcn/ui", desc: "Rapid consistent UI" },
+            ],
+          },
+          {
+            cat: "Data",
+            items: [
+              { name: "TanStack Query", desc: "Fetching, caching, sync" },
+              { name: "NextAuth.js", desc: "JWT sessions, MFA" },
+            ],
+          },
+          {
+            cat: "Charts",
+            items: [{ name: "Recharts", desc: "Dashboard analytics" }],
+          },
+        ],
+        stackBE: [
+          {
+            cat: "Framework",
+            items: [
+              {
+                name: "Django 5 + DRF",
+                desc: "REST APIs, viewsets, serializers",
+              },
+              {
+                name: "django-tenants",
+                desc: "Schema-per-church multi-tenancy",
+              },
+            ],
+          },
+          {
+            cat: "Async",
+            items: [
+              { name: "Celery + Redis", desc: "Background tasks, SMS queue" },
+              { name: "Simple JWT", desc: "Token auth for DRF" },
+            ],
+          },
+          {
+            cat: "Docs",
+            items: [
+              { name: "drf-spectacular", desc: "Auto Swagger at /api/docs/" },
+            ],
+          },
+        ],
+        integrations: [
+          {
+            name: "M-Pesa Daraja API",
+            purpose: "Donations, payments (STK Push, C2B)",
+            pkg: "django-mpesa",
+          },
+          {
+            name: "Africa's Talking",
+            purpose: "SMS — Kenya-first, cheaper than Twilio",
+            pkg: "africastalking",
+          },
+          {
+            name: "Resend",
+            purpose: "Transactional email, great free tier",
+            pkg: "django-anymail",
+          },
+          {
+            name: "Cloudinary",
+            purpose: "Media uploads — resources, avatars",
+            pkg: "cloudinary",
+          },
+          {
+            name: "WhatsApp Business API",
+            purpose: "Messaging (start Meta verification now)",
+            pkg: "requests + webhook",
+          },
+          {
+            name: "Railway.app",
+            purpose: "Django hosting — free tier, easy deploys",
+            pkg: "paas",
+          },
+          {
+            name: "Vercel",
+            purpose: "Next.js hosting — free, instant previews",
+            pkg: "paas",
+          },
+          {
+            name: "Supabase",
+            purpose: "Managed Postgres for staging",
+            pkg: "managed db",
+          },
+          {
+            name: "Sentry",
+            purpose: "Error tracking — both Django and Next.js",
+            pkg: "sentry-sdk",
+          },
+        ],
+        toolCats: [
+          {
+            title: "Project Management",
+            tools: [
+              {
+                icon: "📋",
+                name: "Linear",
+                desc: "Sprint board, ticket management, GitHub integration. Recommended over Jira — much faster for small teams.",
+                tag: "linear.app · free tier",
+              },
+              {
+                icon: "📝",
+                name: "Notion",
+                desc: "Project wiki, meeting notes, ADRs, sprint retrospectives, onboarding docs.",
+                tag: "notion.so · free tier",
+              },
+              {
+                icon: "💬",
+                name: "Slack",
+                desc: "Team communication, async standups. Connect GitHub + Linear for notifications.",
+                tag: "slack.com · free tier",
+              },
+            ],
+          },
+          {
+            title: "Design",
+            tools: [
+              {
+                icon: "🎨",
+                name: "Figma",
+                desc: "UI/UX design, component library, prototypes. One file shared with all team members. Brian owns it.",
+                tag: "figma.com · free tier",
+              },
+              {
+                icon: "🗄️",
+                name: "dbdiagram.io",
+                desc: "Free ERD tool. Sam builds the full schema here. Exports clean SQL migration scripts.",
+                tag: "dbdiagram.io · free",
+              },
+            ],
+          },
+          {
+            title: "Development",
+            tools: [
+              {
+                icon: "🐳",
+                name: "Docker Desktop",
+                desc: "All 4 devs must have this. Docker Compose runs the full stack locally — Django, Postgres, Redis, Next.js.",
+                tag: "Required on Day 1",
+              },
+              {
+                icon: "📮",
+                name: "Postman",
+                desc: "API testing. Sam creates a shared Postman collection that all devs use to test endpoints.",
+                tag: "postman.com · free",
+              },
+              {
+                icon: "🔍",
+                name: "Sentry",
+                desc: "Error tracking in staging and production. Both Next.js and Django have official Sentry SDKs.",
+                tag: "sentry.io · free tier",
+              },
+            ],
+          },
+          {
+            title: "Security & Secrets",
+            tools: [
+              {
+                icon: "🔑",
+                name: "Bitwarden Teams",
+                desc: "Shared secrets management. API keys, credentials. Never share secrets in Slack, Notion, or email.",
+                tag: "bitwarden.com · free",
+              },
+              {
+                icon: "⚙️",
+                name: "GitHub Secrets",
+                desc: "CI/CD environment variables. Store M-Pesa keys, SendGrid keys here — referenced in GitHub Actions.",
+                tag: "built-in to GitHub",
+              },
+            ],
+          },
+        ],
+        srsGood: [
+          "Clear functional requirements with FR-IDs — maps directly to Linear tickets",
+          "Non-functional requirements (NFR) are well specified — use as acceptance criteria",
+          "Multi-tenancy is called out — good catch early",
+          "Kenya Data Protection Act compliance included — address encryption and audit logs early",
+          "Risk analysis is thoughtful — use it to drive sprint prioritisation",
+        ],
+        srsGaps: [
+          {
+            gap: "No wireframes referenced",
+            rec: "Figma is the source of truth — link it in SRS as Appendix A",
+          },
+          {
+            gap: "No ERD defined",
+            rec: "Sam produces full ERD in W1, append to SRS as Appendix B",
+          },
+          {
+            gap: "No API versioning strategy",
+            rec: "All APIs versioned at /api/v1/ from day one",
+          },
+          {
+            gap: "Subscription tiers vague",
+            rec: "Define feature-per-plan matrix — affects multi-tenancy DB schema",
+          },
+          {
+            gap: "Counseling confidentiality under-specified",
+            rec: "Notes encrypted at rest, only counselor + church admin access. No super-admin content access.",
+          },
+          {
+            gap: "WhatsApp compliance not addressed",
+            rec: "WhatsApp Business API needs Meta business verification — start now, takes 2–4 weeks",
+          },
+          {
+            gap: "No offline strategy",
+            rec: "Decide: PWA with service worker, or flag as post-July",
+          },
+          {
+            gap: "No data residency spec",
+            rec: "Kenya DPA may require local data — confirm, choose AWS af-south-1 or GCP me-west1",
+          },
+          {
+            gap: "Burnout survey has no scoring model",
+            rec: "Define instrument (Maslach? Custom?) before building FR-024",
+          },
+        ],
+        srsMvp: [
+          {
+            pri: "P0",
+            badge: "bred",
+            name: "Auth + RBAC + Multi-tenancy",
+            rat: "Everything else depends on this",
+          },
+          {
+            pri: "P0",
+            badge: "bred",
+            name: "Church Membership Management",
+            rat: "Core use case, highest adoption driver",
+          },
+          {
+            pri: "P1",
+            badge: "bgold",
+            name: "Finance Management + M-Pesa",
+            rat: "Immediate value, donor/pastor need",
+          },
+          {
+            pri: "P1",
+            badge: "bgold",
+            name: "Pastoral Counseling",
+            rat: "Core to Care for Shepherds mission",
+          },
+          {
+            pri: "P1",
+            badge: "bgold",
+            name: "Communication (SMS/Email)",
+            rat: "High visibility, quick demo impact",
+          },
+          {
+            pri: "P2",
+            badge: "bblue",
+            name: "Pastoral Wellness Account",
+            rat: "Unique differentiator — include if time allows",
+          },
+          {
+            pri: "Post-July",
+            badge: "bgray",
+            name: "Knowledge Base, Analytics, Project Mgmt, Partnerships",
+            rat: "Not needed for prototype validation",
+          },
+        ],
+      };
+
+      function load() {
+        try {
+          const s = localStorage.getItem("cfs_v3");
+          return s ? JSON.parse(s) : clone(DEF);
+        } catch (e) {
+          return clone(DEF);
+        }
+      }
+      function clone(x) {
+        return JSON.parse(JSON.stringify(x));
+      }
+      function persist() {
+        localStorage.setItem("cfs_v3", JSON.stringify(D));
+      }
+      function esc(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      let D = load();
+
+      /* ── RENDER UTILITIES ── */
+      function el(id) {
+        return document.getElementById(id);
+      }
+      function setEl(id, txt) {
+        const e = el(id);
+        if (e) e.textContent = txt;
+      }
+      function setText(id, key) {
+        const e = el(id);
+        if (!e) return;
+        e.textContent = D[key] || "";
+        if (isAdmin) {
+          e.onclick = () => openText(key, key);
+          e.title = "Click to edit";
+        } else {
+          e.onclick = null;
+          e.title = "";
+        }
+      }
+      function openText(key, label) {
+        const isLong = String(D[key] || "").length > 60;
+        openPanel(
+          "Edit: " + label,
+          [
+            {
+              id: "v",
+              label: "Content",
+              type: isLong ? "ta" : "tx",
+              val: D[key],
+            },
+          ],
+          () => {
+            D[key] = fv("v");
+          },
+        );
+      }
+
+      /* ── MAIN RENDER ── */
+      function renderAll() {
+        setText("el-projectTitle", "projectTitle");
+        setText("el-projectSub", "projectSub");
+        setText("el-overviewAlert", "overviewAlert");
+        setText("el-timelineTitle", "timelineTitle");
+        setText("el-timelineSub", "timelineSub");
+        setText("el-stackTitle", "stackTitle");
+        setText("el-stackSub", "stackSub");
+        setText("el-stackVerdict", "stackVerdict");
+        setText("el-srsRisk", "srsRisk");
+        rStatCards();
+        rTeamChips();
+        rProgressBars();
+        rPhaseTable();
+        rTimeline();
+        rMilestones();
+        rSprints();
+        rTeamCards();
+        rMeetings();
+        rStack();
+        rGithub();
+        rTools();
+        rSrs();
+        updateAdminVis();
+      }
+
+      function rStatCards() {
+        el("statCards").innerHTML =
+          D.stats
+            .map(
+              (s, i) => `
+    <div class="sc ${s.color}">
+      <div class="si"><i class="ti ${s.icon}"></i></div>
+      <div class="sv${isAdmin ? " editable" : ""}" onclick="${isAdmin ? `editStat(${i},'value')` : ""}">${esc(s.value)}</div>
+      <div class="slb${isAdmin ? " editable" : ""}" onclick="${isAdmin ? `editStat(${i},'label')` : ""}">${esc(s.label)}</div>
+      ${
+        isAdmin
+          ? `<div style="margin-top:8px;display:flex;gap:4px">
+        <button class="atb" style="font-size:10px;padding:3px 8px" onclick="editStatFull(${i})"><i class="ti ti-pencil"></i> Edit</button>
+        <button class="atb danger" style="font-size:10px;padding:3px 8px" onclick="delFrom('stats',${i})"><i class="ti ti-trash"></i></button>
+      </div>`
+          : ""
+      }
+    </div>`,
+            )
+            .join("") +
+          (isAdmin
+            ? `<div class="sc" style="display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px dashed var(--g200)" onclick="addStat()">
+      <div style="text-align:center;color:var(--g400)"><i class="ti ti-plus" style="font-size:24px"></i><div style="font-size:11px;margin-top:4px">Add card</div></div>
+    </div>`
+            : "");
+      }
+
+      function rTeamChips() {
+        el("teamChips").innerHTML = D.team
+          .map(
+            (m, i) => `
+    <div class="liwrap" style="display:inline-block">
+      <span class="chip c${m.color}"><i class="ti ti-${m.color === "lead" ? "crown" : m.color === "fe" ? "layout" : "server"}"></i> ${esc(m.name)} — ${esc(m.role)}</span>
+      ${
+        isAdmin
+          ? `<div class="iact">
+        <button class="bic" onclick="editTeamMember(${i})"><i class="ti ti-pencil" style="font-size:11px"></i></button>
+        <button class="bic" style="color:var(--red)" onclick="delFrom('team',${i})"><i class="ti ti-trash" style="font-size:11px"></i></button>
+      </div>`
+          : ""
+      }
+    </div>`,
+          )
+          .join("");
+      }
+
+      function rProgressBars() {
+        el("progressBars").innerHTML =
+          `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${D.progress
+            .map(
+              (p, i) => `
+      <div class="liwrap">
+        <div class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editProgress(${i})` : ""}" style="cursor:${isAdmin ? "pointer" : "default"}">
+          <div style="font-size:11px;font-weight:600;color:var(--g400);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">${esc(p.label)}</div>
+          <div class="pbo" style="margin-bottom:6px"><div class="pbi" style="width:${p.pct}%;background:${p.color}"></div></div>
+          <div style="font-size:11px;color:var(--g400)">${esc(p.note)}</div>
+        </div>
+      </div>`,
+            )
+            .join("")}</div>`;
+      }
+
+      function rPhaseTable() {
+        const pth = el("pth");
+        if (pth) pth.style.display = isAdmin ? "" : "none";
+        el("phaseTable").innerHTML = D.phases
+          .map(
+            (p, i) => `
+    <tr>
+      <td><span class="badge ${p.badge}">${esc(p.week)}</span> <span class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editPhaseCell(${i},'dates')` : ""}">${esc(p.dates)}</span></td>
+      <td style="font-weight:500" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editPhaseCell(${i},'phase')` : ""}">${esc(p.phase)}</td>
+      <td style="font-size:12px;color:var(--g500)" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editPhaseCell(${i},'focus')` : ""}">${esc(p.focus)}</td>
+      <td style="font-size:12px" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editPhaseCell(${i},'milestone')` : ""}">${esc(p.milestone)}</td>
+      ${
+        isAdmin
+          ? `<td style="white-space:nowrap">
+        <button class="bic" onclick="editPhaseFull(${i})"><i class="ti ti-pencil" style="font-size:11px"></i></button>
+        <button class="bic" style="color:var(--red)" onclick="delFrom('phases',${i})"><i class="ti ti-trash" style="font-size:11px"></i></button>
+      </td>`
+          : ""
+      }
+    </tr>`,
+          )
+          .join("");
+      }
+
+      function rTimeline() {
+        el("tlWrap").innerHTML = `
+    <div class="wl">${["W1 May 29", "W2 Jun 5", "W3 Jun 12", "W4 Jun 19", "W5 Jun 26"].map((w) => `<div class="wlb">${w}</div>`).join("")}</div>
+    ${D.tl
+      .map(
+        (r, i) => `
+      <div class="tlr liwrap">
+        <div class="tll${isAdmin ? " editable" : ""}" onclick="${isAdmin ? `editTlCell(${i},'label')` : ""}">${esc(r.label)}</div>
+        <div class="tlt">
+          <div class="tlb${isAdmin ? " editable" : ""}" style="margin-left:${r.ml}%;width:${r.w}%;background:${r.bg};color:${r.fg}" onclick="${isAdmin ? `editTlFull(${i})` : ""}">${esc(r.text)}</div>
+        </div>
+        ${
+          isAdmin
+            ? `<div class="iact" style="right:-60px">
+          <button class="bic" onclick="editTlFull(${i})"><i class="ti ti-pencil" style="font-size:11px"></i></button>
+          <button class="bic" style="color:var(--red)" onclick="delFrom('tl',${i})"><i class="ti ti-trash" style="font-size:11px"></i></button>
+        </div>`
+            : ""
+        }
+      </div>`,
+      )
+      .join("")}`;
+        el("tlLeg").innerHTML = [
+          { bg: "#85B7EB", t: "Frontend (Brian/Moses)" },
+          { bg: "#5DCAA5", t: "Backend (Sam/Humphrey)" },
+          { bg: "#EF9F27", t: "Lead / All team" },
+        ]
+          .map(
+            (l) =>
+              `<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:${l.bg};display:inline-block"></span>${l.t}</span>`,
+          )
+          .join("");
+      }
+
+      function rMilestones() {
+        const icons = { done: "✓", active: "→" };
+        el("msList").innerHTML = D.milestones
+          .map(
+            (m, i) => `
+    <div class="mi liwrap">
+      <div class="mdo ${m.status}">${m.status === "pending" ? i + 1 : icons[m.status]}</div>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="font-size:13px;font-weight:600" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editMsCell(${i},'title')` : ""}">${esc(m.title)}</div>
+          ${
+            isAdmin
+              ? `<div style="display:flex;gap:4px">
+            <button class="btn bgh bsm" onclick="editMsFull(${i})"><i class="ti ti-pencil"></i></button>
+            <button class="bdel" onclick="delFrom('milestones',${i})"><i class="ti ti-trash"></i></button>
+          </div>`
+              : ""
+          }
+        </div>
+        <div class="mdate ${m.status}${isAdmin ? " editable" : ""}" onclick="${isAdmin ? `editMsCell(${i},'date')` : ""}">${esc(m.date)}</div>
+        <div style="font-size:12px;color:var(--g500)" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editMsCell(${i},'desc')` : ""}">${esc(m.desc)}</div>
+      </div>
+    </div>`,
+          )
+          .join("");
+        el("mcnt").textContent = D.milestones.length;
+      }
+
+      function rSprints() {
+        const rc = { lead: "clead", fe: "cfe", be: "cbe" };
+        el("sprintList").innerHTML = D.sprints
+          .map(
+            (s, si) => `
+    <div class="spb">
+      <div class="sph" onclick="toggleSp(${si})">
+        <span class="badge" style="background:${s.color}22;color:${s.color};border:1px solid ${s.color}44">${esc(s.week)}</span>
+        <span style="font-size:14px;font-weight:600;flex:1" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `event.stopPropagation();editSpHeader(${si})` : ""}">${esc(s.label)} · ${esc(s.phase)}</span>
+        ${
+          isAdmin
+            ? `<button class="btn bgh bsm" onclick="event.stopPropagation();addTask(${si})"><i class="ti ti-plus"></i> Add task</button>
+        <button class="bdel" onclick="event.stopPropagation();delFrom('sprints',${si})"><i class="ti ti-trash"></i></button>`
+            : ""
+        }
+        <i class="ti ti-chevron-down" style="color:var(--g400);font-size:14px" id="chv${si}"></i>
+      </div>
+      <div class="spbd" id="spbd${si}">
+        ${s.tasks
+          .map(
+            (t, ti) => `
+          <div class="trow liwrap">
+            <div style="width:90px;flex-shrink:0"><span class="chip ${rc[t.role] || "cfe"}" style="font-size:11px;padding:3px 8px">${esc(t.person)}</span></div>
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:500;margin-bottom:2px" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editTaskCell(${si},${ti},'name')` : ""}">${esc(t.name)}</div>
+              <div style="font-size:12px;color:var(--g400);line-height:1.4" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editTaskCell(${si},${ti},'desc')` : ""}">${esc(t.desc)}</div>
+              <div style="font-size:11px;color:var(--teal);font-weight:500;margin-top:3px" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editTaskCell(${si},${ti},'del')` : ""}">${esc(t.del)}</div>
+            </div>
+            ${
+              isAdmin
+                ? `<div class="iact">
+              <button class="bic" onclick="editTaskFull(${si},${ti})"><i class="ti ti-pencil" style="font-size:11px"></i></button>
+              <button class="bic" style="color:var(--red)" onclick="delTask(${si},${ti})"><i class="ti ti-trash" style="font-size:11px"></i></button>
+            </div>`
+                : ""
+            }
+          </div>`,
+          )
+          .join("")}
+      </div>
+    </div>`,
+          )
+          .join("");
+      }
+
+      function toggleSp(i) {
+        const b = el("spbd" + i),
+          c = el("chv" + i);
+        const open = b.style.display !== "none";
+        b.style.display = open ? "none" : "";
+        c.style.transform = open ? "rotate(-90deg)" : "";
+      }
+
+      function rTeamCards() {
+        const rc = { lead: "clead", fe: "cfe", be: "cbe" };
+        el("teamCards").innerHTML = D.teamRoles
+          .map(
+            (tr, ti) => `
+    <div class="card">
+      <div class="ch">
+        <div class="ct"><span class="chip ${rc[tr.role] || "cfe"}"><i class="ti ti-${tr.role === "lead" ? "crown" : tr.role === "fe" ? "layout" : "server"}"></i> ${esc(tr.name)}</span></div>
+        ${
+          isAdmin
+            ? `<div style="display:flex;gap:4px">
+          <button class="btn bgh bsm" onclick="editTrTitle(${ti})"><i class="ti ti-pencil"></i></button>
+          <button class="bdel" onclick="delFrom('teamRoles',${ti})"><i class="ti ti-trash"></i></button>
+        </div>`
+            : ""
+        }
+      </div>
+      <ul style="padding-left:16px;font-size:13px;color:var(--g600)">
+        ${tr.items
+          .map(
+            (item, ii) => `
+          <li style="margin-bottom:6px" class="liwrap">
+            <span class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editTrItem(${ti},${ii})` : ""}">${esc(item)}</span>
+            ${isAdmin ? `<div class="iact"><button class="bic" style="color:var(--red)" onclick="delTrItem(${ti},${ii})"><i class="ti ti-x" style="font-size:10px"></i></button></div>` : ""}
+          </li>`,
+          )
+          .join("")}
+      </ul>
+      ${isAdmin ? `<button class="addrow" style="display:flex" onclick="addTrItem(${ti})"><i class="ti ti-plus"></i> Add responsibility</button>` : ""}
+    </div>`,
+          )
+          .join("");
+
+        el("dodCard").innerHTML = `
+    <div class="ch"><div class="ct"><i class="ti ti-clipboard-check" style="color:var(--teal)"></i> Definition of Done</div>
+    ${isAdmin ? `<button class="btn bgh bsm" onclick="addDodItem()"><i class="ti ti-plus"></i> Add</button>` : ""}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      ${D.dod
+        .map(
+          (d, i) => `
+        <div style="display:flex;align-items:flex-start;gap:8px;padding:10px;background:var(--tll);border-radius:var(--rs)" class="liwrap">
+          <i class="ti ti-check" style="color:var(--teal);margin-top:2px;flex-shrink:0"></i>
+          <span style="font-size:13px;flex:1" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editDod(${i})` : ""}">${esc(d)}</span>
+          ${isAdmin ? `<div class="iact" style="top:50%;transform:translateY(-50%)"><button class="bic" style="color:var(--red)" onclick="delFrom('dod',${i})"><i class="ti ti-x" style="font-size:10px"></i></button></div>` : ""}
+        </div>`,
+        )
+        .join("")}
+    </div>`;
+      }
+
+      function rMeetings() {
+        el("meetStats").innerHTML = `
+    <div class="sc blue" style="padding:16px">
+      <div class="si" style="width:32px;height:32px;font-size:15px;margin-bottom:8px"><i class="ti ti-clock"></i></div>
+      <div style="font-size:22px;font-weight:700;color:var(--blue);margin-bottom:2px">9:00 AM</div>
+      <div style="font-size:12px;color:var(--g400)">Daily standup — async on Slack</div>
+    </div>
+    <div class="sc teal" style="padding:16px">
+      <div class="si" style="width:32px;height:32px;font-size:15px;margin-bottom:8px"><i class="ti ti-users"></i></div>
+      <div style="font-size:22px;font-weight:700;color:var(--teal);margin-bottom:2px">2× / month</div>
+      <div style="font-size:12px;color:var(--g400)">Mentor + stakeholder check-ins</div>
+    </div>`;
+
+        el("standupCard").innerHTML = `
+    <div class="ch"><div class="ct">Daily Standup Format</div></div>
+    <div style="background:var(--g50);border-radius:var(--rm);padding:16px;font-family:var(--mono);font-size:12px;line-height:1.8">
+      <div>✅ Done: <span style="color:var(--g400)">(what you finished yesterday)</span></div>
+      <div>🔨 Today: <span style="color:var(--g400)">(what you're working on)</span></div>
+      <div>🚧 Blocked: <span style="color:var(--g400)">(anything stopping you — ping lead immediately)</span></div>
+    </div>
+    <div class="al ali" style="margin-top:12px"><i class="ti ti-info-circle"></i> Read all async updates by 9:30am. Address blockers before 10am. A blocker sitting &gt;4h is a leadership failure, not the developer's.</div>`;
+
+        el("meetList").innerHTML = D.meetings
+          .map(
+            (m, i) => `
+    <div class="meet liwrap">
+      <div class="mbar ${m.type}"></div>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+          <div>
+            <div style="font-size:13px;font-weight:600" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editMeetCell(${i},'title')` : ""}">${esc(m.title)}</div>
+            <div style="font-size:11px;color:var(--g400);font-weight:500"><i class="ti ti-clock" style="font-size:11px"></i> <span class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editMeetCell(${i},'time')` : ""}">${esc(m.time)}</span></div>
+          </div>
+          ${
+            isAdmin
+              ? `<div style="display:flex;gap:4px">
+            <button class="btn bgh bsm" onclick="editMeetFull(${i})"><i class="ti ti-pencil"></i></button>
+            <button class="bdel" onclick="delFrom('meetings',${i})"><i class="ti ti-trash"></i></button>
+          </div>`
+              : ""
+          }
+        </div>
+        <div style="font-size:12px;color:var(--g500)" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editMeetCell(${i},'agenda')` : ""}">${esc(m.agenda)}</div>
+      </div>
+    </div>`,
+          )
+          .join("");
+
+        el("slackCard").innerHTML = `
+    <div class="ch"><div class="ct">Slack Channels</div>${isAdmin ? `<button class="btn bgh bsm" onclick="addSlack()"><i class="ti ti-plus"></i> Add channel</button>` : ""}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      ${D.slack
+        .map(
+          (c, i) => `
+        <div style="padding:10px 14px;background:var(--g50);border-radius:var(--rs)" class="liwrap${isAdmin ? " editable" : ""}" onclick="${isAdmin ? `editSlack(${i})` : ""}" style="cursor:${isAdmin ? "pointer" : "default"}">
+          <span style="font-family:var(--mono);font-size:12px;font-weight:600">${esc(c.ch)}</span>
+          <div style="font-size:12px;color:var(--g400);margin-top:2px">${esc(c.desc)}</div>
+          ${isAdmin ? `<div class="iact"><button class="bic" style="color:var(--red)" onclick="event.stopPropagation();delFrom('slack',${i})"><i class="ti ti-x" style="font-size:10px"></i></button></div>` : ""}
+        </div>`,
+        )
+        .join("")}
+    </div>`;
+      }
+
+      function rStack() {
+        el("stackCards").innerHTML = [
+          {
+            key: "stackFE",
+            label: "Frontend",
+            badge: "bblue",
+            team: "Brian + Moses",
+          },
+          {
+            key: "stackBE",
+            label: "Backend",
+            badge: "bteal",
+            team: "Sam + Humphrey",
+          },
+        ]
+          .map(
+            (side) => `
+    <div class="card">
+      <div class="ch"><div class="ct"><span class="badge ${side.badge}" style="margin-right:8px">${side.label}</span>${side.team}</div>
+      ${isAdmin ? `<button class="btn bgh bsm" onclick="addStackCat('${side.key}')"><i class="ti ti-plus"></i> Add category</button>` : ""}</div>
+      ${D[side.key]
+        .map(
+          (cat, ci) => `
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--g100)">
+          <div style="width:110px;flex-shrink:0"><span class="badge ${side.badge}${isAdmin ? " editable" : ""}" onclick="${isAdmin ? `editStackCat('${side.key}',${ci})` : ""}">${esc(cat.cat)}</span></div>
+          <div style="flex:1">
+            ${cat.items
+              .map(
+                (item, ii) => `
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px" class="liwrap">
+                <span style="font-size:13px;font-weight:600" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editStackItem('${side.key}',${ci},${ii},'name')` : ""}">${esc(item.name)}</span>
+                <span style="font-size:12px;color:var(--g400)" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editStackItem('${side.key}',${ci},${ii},'desc')` : ""}">${esc(item.desc)}</span>
+                ${isAdmin ? `<div class="iact"><button class="bic" style="color:var(--red)" onclick="delStackItem('${side.key}',${ci},${ii})"><i class="ti ti-x" style="font-size:10px"></i></button></div>` : ""}
+              </div>`,
+              )
+              .join("")}
+            ${isAdmin ? `<button class="addrow" style="display:flex" onclick="addStackItem('${side.key}',${ci})"><i class="ti ti-plus"></i> Add item</button>` : ""}
+          </div>
+        </div>`,
+        )
+        .join("")}
+    </div>`,
+          )
+          .join("");
+
+        const ith = el("ith");
+        if (ith) ith.style.display = isAdmin ? "" : "none";
+        el("intTable").innerHTML = D.integrations
+          .map(
+            (r, i) => `
+    <tr>
+      <td style="font-weight:500" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editIntCell(${i},'name')` : ""}">${esc(r.name)}</td>
+      <td class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editIntCell(${i},'purpose')` : ""}">${esc(r.purpose)}</td>
+      <td><span class="tag${isAdmin ? " editable" : ""}" onclick="${isAdmin ? `editIntCell(${i},'pkg')` : ""}">${esc(r.pkg)}</span></td>
+      ${
+        isAdmin
+          ? `<td style="white-space:nowrap">
+        <button class="bic" onclick="editIntFull(${i})"><i class="ti ti-pencil" style="font-size:11px"></i></button>
+        <button class="bic" style="color:var(--red)" onclick="delFrom('integrations',${i})"><i class="ti ti-trash" style="font-size:11px"></i></button>
+      </td>`
+          : ""
+      }
+    </tr>`,
+          )
+          .join("");
+      }
+
+      function rGithub() {
+        el("ghSteps").innerHTML = D.ghSteps
+          .map(
+            (s, i) => `
+    <div class="card liwrap" style="margin-bottom:12px">
+      <div style="display:flex;align-items:flex-start;gap:14px">
+        <div style="width:30px;height:30px;border-radius:50%;background:var(--bl);color:var(--bd);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0">${s.num}</div>
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div style="font-size:14px;font-weight:600" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editGhCell(${i},'title')` : ""}">${esc(s.title)}</div>
+            ${
+              isAdmin
+                ? `<div style="display:flex;gap:4px">
+              <button class="btn bgh bsm" onclick="editGhFull(${i})"><i class="ti ti-pencil"></i></button>
+              <button class="bdel" onclick="delFrom('ghSteps',${i})"><i class="ti ti-trash"></i></button>
+            </div>`
+                : ""
+            }
+          </div>
+          <div class="code${isAdmin ? " editable" : ""}" onclick="${isAdmin ? `editGhCell(${i},'body')` : ""}">${esc(s.body)}</div>
+        </div>
+      </div>
+    </div>`,
+          )
+          .join("");
+      }
+
+      function rTools() {
+        el("toolsGrid").innerHTML = D.toolCats
+          .map(
+            (cat, ci) => `
+    <div class="card">
+      <div class="ch"><div class="ct">${esc(cat.title)}</div>
+      ${isAdmin ? `<button class="btn bgh bsm" onclick="addTool(${ci})"><i class="ti ti-plus"></i> Add tool</button>` : ""}</div>
+      ${cat.tools
+        .map(
+          (t, ti) => `
+        <div class="tool liwrap">
+          <div class="tbox">${t.icon}</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:600;margin-bottom:2px" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editToolCell(${ci},${ti},'name')` : ""}">${esc(t.name)}</div>
+            <div style="font-size:12px;color:var(--g500);line-height:1.4" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editToolCell(${ci},${ti},'desc')` : ""}">${esc(t.desc)}</div>
+            <span class="tag${isAdmin ? " editable" : ""}" onclick="${isAdmin ? `editToolCell(${ci},${ti},'tag')` : ""}">${esc(t.tag)}</span>
+          </div>
+          ${
+            isAdmin
+              ? `<div class="iact">
+            <button class="bic" onclick="editToolFull(${ci},${ti})"><i class="ti ti-pencil" style="font-size:11px"></i></button>
+            <button class="bic" style="color:var(--red)" onclick="delTool(${ci},${ti})"><i class="ti ti-trash" style="font-size:11px"></i></button>
+          </div>`
+              : ""
+          }
+        </div>`,
+        )
+        .join("")}
+    </div>`,
+          )
+          .join("");
+      }
+
+      function rSrs() {
+        el("srsGoodList").innerHTML = D.srsGood
+          .map(
+            (g, i) => `
+    <li style="margin-bottom:8px" class="liwrap">
+      <span class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editSrsGood(${i})` : ""}">${esc(g)}</span>
+      ${isAdmin ? `<div class="iact"><button class="bic" style="color:var(--red)" onclick="delFrom('srsGood',${i})"><i class="ti ti-x" style="font-size:10px"></i></button></div>` : ""}
+    </li>`,
+          )
+          .join("");
+
+        const gth = el("gth");
+        if (gth) gth.style.display = isAdmin ? "" : "none";
+        el("srsGapTable").innerHTML = D.srsGaps
+          .map(
+            (g, i) => `
+    <tr>
+      <td style="font-weight:500" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editGapCell(${i},'gap')` : ""}">${esc(g.gap)}</td>
+      <td style="font-size:12px" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editGapCell(${i},'rec')` : ""}">${esc(g.rec)}</td>
+      ${
+        isAdmin
+          ? `<td style="white-space:nowrap">
+        <button class="bic" onclick="editGapFull(${i})"><i class="ti ti-pencil" style="font-size:11px"></i></button>
+        <button class="bic" style="color:var(--red)" onclick="delFrom('srsGaps',${i})"><i class="ti ti-trash" style="font-size:11px"></i></button>
+      </td>`
+          : ""
+      }
+    </tr>`,
+          )
+          .join("");
+
+        const mth = el("mth");
+        if (mth) mth.style.display = isAdmin ? "" : "none";
+        el("srsMvpTable").innerHTML = D.srsMvp
+          .map(
+            (m, i) => `
+    <tr>
+      <td><span class="badge ${m.badge}${isAdmin ? " editable" : ""}" onclick="${isAdmin ? `editMvpCell(${i},'pri')` : ""}">${esc(m.pri)}</span></td>
+      <td style="font-weight:500" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editMvpCell(${i},'name')` : ""}">${esc(m.name)}</td>
+      <td style="font-size:12px" class="${isAdmin ? "editable" : ""}" onclick="${isAdmin ? `editMvpCell(${i},'rat')` : ""}">${esc(m.rat)}</td>
+      ${
+        isAdmin
+          ? `<td style="white-space:nowrap">
+        <button class="bic" onclick="editMvpFull(${i})"><i class="ti ti-pencil" style="font-size:11px"></i></button>
+        <button class="bic" style="color:var(--red)" onclick="delFrom('srsMvp',${i})"><i class="ti ti-trash" style="font-size:11px"></i></button>
+      </td>`
+          : ""
+      }
+    </tr>`,
+          )
+          .join("");
+      }
+
+      function updateAdminVis() {
+        document
+          .querySelectorAll(".addrow")
+          .forEach((e) => (e.style.display = isAdmin ? "flex" : "none"));
+      }
+
+      /* ── PANEL HELPERS ── */
+      function openPanel(title, fields, cb) {
+        panelCb = cb;
+        el("ptitle").textContent = title;
+        el("pbody").innerHTML = fields
+          .map(
+            (f) => `
+    <div class="fg">
+      <label class="fl">${esc(f.label)}</label>
+      ${
+        f.type === "ta"
+          ? `<textarea class="fi fta" id="pf_${f.id}" rows="${f.rows || 4}">${String(f.val || "").replace(/</g, "&lt;")}</textarea>`
+          : f.type === "sel"
+            ? `<select class="fi fsl" id="pf_${f.id}">${(f.opts || []).map((o) => `<option value="${esc(o)}"${f.val === o ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`
+            : `<input type="text" class="fi" id="pf_${f.id}" value="${esc(f.val || "")}">`
+      }
+    </div>`,
+          )
+          .join("");
+        el("apanel").classList.add("open");
+        setTimeout(() => {
+          const f = el("pbody").querySelector("input,textarea");
+          if (f) f.focus();
+        }, 150);
+      }
+      function closePanel() {
+        el("apanel").classList.remove("open");
+        panelCb = null;
+      }
+      function savePanel() {
+        if (panelCb) {
+          panelCb();
+          persist();
+          renderAll();
+        }
+        closePanel();
+      }
+      function fv(id) {
+        const e = el("pf_" + id);
+        return e ? e.value : "";
+      }
+
+      /* ── INLINE CELL EDITS (single field quick edit) ── */
+      function quickEdit(label, val, type, cb) {
+        if (!isAdmin) return;
+        openPanel(
+          "Edit: " + label,
+          [{ id: "v", label, type: type || "tx", val, rows: 4 }],
+          () => cb(fv("v")),
+        );
+      }
+
+      /* ── OVERVIEW EDITS ── */
+      function editStat(i, f) {
+        if (!isAdmin) return;
+        quickEdit(f, D.stats[i][f], "tx", (v) => {
+          D.stats[i][f] = v;
+        });
+      }
+      function editStatFull(i) {
+        if (!isAdmin) return;
+        const s = D.stats[i];
+        openPanel(
+          "Edit stat card",
+          [
+            { id: "value", label: "Value", type: "tx", val: s.value },
+            { id: "label", label: "Label", type: "tx", val: s.label },
+            {
+              id: "color",
+              label: "Color",
+              type: "sel",
+              val: s.color,
+              opts: ["blue", "teal", "gold", "brand"],
+            },
+            {
+              id: "icon",
+              label: "Icon class (ti-...)",
+              type: "tx",
+              val: s.icon,
+            },
+          ],
+          () => {
+            D.stats[i] = {
+              value: fv("value"),
+              label: fv("label"),
+              color: fv("color"),
+              icon: fv("icon"),
+            };
+          },
+        );
+      }
+      function addStat() {
+        if (!isAdmin) return;
+        D.stats.push({
+          label: "New metric",
+          value: "0",
+          color: "blue",
+          icon: "ti-star",
+        });
+        persist();
+        renderAll();
+      }
+      function editTeamMember(i) {
+        if (!isAdmin) return;
+        const m = D.team[i];
+        openPanel(
+          "Edit team member",
+          [
+            { id: "name", label: "Name", type: "tx", val: m.name },
+            { id: "role", label: "Role label", type: "tx", val: m.role },
+            {
+              id: "color",
+              label: "Color",
+              type: "sel",
+              val: m.color,
+              opts: ["lead", "fe", "be"],
+            },
+          ],
+          () => {
+            D.team[i] = {
+              name: fv("name"),
+              role: fv("role"),
+              color: fv("color"),
+            };
+          },
+        );
+      }
+      function addTeamMember() {
+        if (!isAdmin) return;
+        D.team.push({ name: "New member", role: "Developer", color: "fe" });
+        persist();
+        renderAll();
+      }
+      function editProgress(i) {
+        if (!isAdmin) return;
+        const p = D.progress[i];
+        openPanel(
+          "Edit progress bar",
+          [
+            { id: "label", label: "Label", type: "tx", val: p.label },
+            { id: "pct", label: "Percentage (0–100)", type: "tx", val: p.pct },
+            { id: "note", label: "Note", type: "tx", val: p.note },
+            {
+              id: "color",
+              label: "Color (CSS value)",
+              type: "tx",
+              val: p.color,
+            },
+          ],
+          () => {
+            D.progress[i] = {
+              label: fv("label"),
+              pct: parseInt(fv("pct")) || 0,
+              note: fv("note"),
+              color: fv("color"),
+            };
+          },
+        );
+      }
+      function editPhaseCell(i, f) {
+        if (!isAdmin) return;
+        quickEdit(f, D.phases[i][f], "tx", (v) => {
+          D.phases[i][f] = v;
+        });
+      }
+      function editPhaseFull(i) {
+        if (!isAdmin) return;
+        const p = D.phases[i];
+        openPanel(
+          "Edit phase row",
+          [
+            { id: "week", label: "Week", type: "tx", val: p.week },
+            { id: "dates", label: "Dates", type: "tx", val: p.dates },
+            { id: "phase", label: "Phase", type: "tx", val: p.phase },
+            { id: "focus", label: "Focus", type: "tx", val: p.focus },
+            {
+              id: "milestone",
+              label: "Milestone",
+              type: "tx",
+              val: p.milestone,
+            },
+            {
+              id: "badge",
+              label: "Badge class",
+              type: "sel",
+              val: p.badge,
+              opts: ["bgray", "bblue", "bteal", "bgold", "bred"],
+            },
+          ],
+          () => {
+            D.phases[i] = {
+              week: fv("week"),
+              dates: fv("dates"),
+              phase: fv("phase"),
+              focus: fv("focus"),
+              milestone: fv("milestone"),
+              badge: fv("badge"),
+            };
+          },
+        );
+      }
+      function addPhase() {
+        if (!isAdmin) return;
+        D.phases.push({
+          week: "W?",
+          dates: "New dates",
+          phase: "New phase",
+          focus: "TBD",
+          milestone: "TBD",
+          badge: "bgray",
+        });
+        persist();
+        renderAll();
+      }
+
+      /* ── TIMELINE ── */
+      function editTlCell(i, f) {
+        if (!isAdmin) return;
+        quickEdit(f, D.tl[i][f], "tx", (v) => {
+          D.tl[i][f] = v;
+        });
+      }
+      function editTlFull(i) {
+        if (!isAdmin) return;
+        const r = D.tl[i];
+        openPanel(
+          "Edit timeline bar",
+          [
+            { id: "label", label: "Label", type: "tx", val: r.label },
+            { id: "text", label: "Bar text", type: "tx", val: r.text },
+            { id: "ml", label: "Start % (0–100)", type: "tx", val: r.ml },
+            { id: "w", label: "Width %", type: "tx", val: r.w },
+            { id: "bg", label: "Background hex", type: "tx", val: r.bg },
+            { id: "fg", label: "Text hex", type: "tx", val: r.fg },
+          ],
+          () => {
+            D.tl[i] = {
+              label: fv("label"),
+              text: fv("text"),
+              ml: parseInt(fv("ml")) || 0,
+              w: parseInt(fv("w")) || 10,
+              bg: fv("bg"),
+              fg: fv("fg"),
+            };
+          },
+        );
+      }
+      function addTlRow() {
+        if (!isAdmin) return;
+        D.tl.push({
+          label: "New row",
+          text: "Assignee",
+          ml: 0,
+          w: 20,
+          bg: "#888780",
+          fg: "#2C2C2A",
+        });
+        persist();
+        renderAll();
+      }
+
+      /* ── MILESTONES ── */
+      function editMsCell(i, f) {
+        if (!isAdmin) return;
+        quickEdit(f, D.milestones[i][f], f === "desc" ? "ta" : "tx", (v) => {
+          D.milestones[i][f] = v;
+        });
+      }
+      function editMsFull(i) {
+        if (!isAdmin) return;
+        const m = D.milestones[i];
+        openPanel(
+          "Edit milestone",
+          [
+            { id: "date", label: "Date", type: "tx", val: m.date },
+            { id: "title", label: "Title", type: "tx", val: m.title },
+            {
+              id: "desc",
+              label: "Description",
+              type: "ta",
+              val: m.desc,
+              rows: 4,
+            },
+            {
+              id: "status",
+              label: "Status",
+              type: "sel",
+              val: m.status,
+              opts: ["done", "active", "pending"],
+            },
+          ],
+          () => {
+            D.milestones[i] = {
+              date: fv("date"),
+              title: fv("title"),
+              desc: fv("desc"),
+              status: fv("status"),
+            };
+          },
+        );
+      }
+      function addMilestone() {
+        if (!isAdmin) return;
+        D.milestones.push({
+          date: "New date",
+          title: "New milestone",
+          desc: "Description.",
+          status: "pending",
+        });
+        persist();
+        renderAll();
+      }
+
+      /* ── SPRINTS ── */
+      function editSpHeader(si) {
+        if (!isAdmin) return;
+        const s = D.sprints[si];
+        openPanel(
+          "Edit sprint",
+          [
+            { id: "week", label: "Week", type: "tx", val: s.week },
+            { id: "label", label: "Date range", type: "tx", val: s.label },
+            { id: "phase", label: "Phase", type: "tx", val: s.phase },
+            { id: "color", label: "Color hex", type: "tx", val: s.color },
+          ],
+          () => {
+            D.sprints[si].week = fv("week");
+            D.sprints[si].label = fv("label");
+            D.sprints[si].phase = fv("phase");
+            D.sprints[si].color = fv("color");
+          },
+        );
+      }
+      function addSprint() {
+        if (!isAdmin) return;
+        D.sprints.push({
+          week: "W?",
+          label: "New dates",
+          phase: "New phase",
+          color: "#888780",
+          tasks: [],
+        });
+        persist();
+        renderAll();
+      }
+      function editTaskCell(si, ti, f) {
+        if (!isAdmin) return;
+        quickEdit(
+          f,
+          D.sprints[si].tasks[ti][f],
+          f === "desc" ? "ta" : "tx",
+          (v) => {
+            D.sprints[si].tasks[ti][f] = v;
+          },
+        );
+      }
+      function editTaskFull(si, ti) {
+        if (!isAdmin) return;
+        const t = D.sprints[si].tasks[ti];
+        openPanel(
+          "Edit task",
+          [
+            { id: "person", label: "Person", type: "tx", val: t.person },
+            { id: "name", label: "Task name", type: "tx", val: t.name },
+            {
+              id: "desc",
+              label: "Description",
+              type: "ta",
+              val: t.desc,
+              rows: 3,
+            },
+            { id: "del", label: "Deliverable", type: "tx", val: t.del },
+            {
+              id: "role",
+              label: "Role",
+              type: "sel",
+              val: t.role,
+              opts: ["lead", "fe", "be"],
+            },
+          ],
+          () => {
+            D.sprints[si].tasks[ti] = {
+              person: fv("person"),
+              name: fv("name"),
+              desc: fv("desc"),
+              del: fv("del"),
+              role: fv("role"),
+            };
+          },
+        );
+      }
+      function addTask(si) {
+        if (!isAdmin) return;
+        D.sprints[si].tasks.push({
+          person: "Dev",
+          role: "fe",
+          name: "New task",
+          desc: "Description.",
+          del: "Deliverable",
+        });
+        persist();
+        renderAll();
+      }
+      function delTask(si, ti) {
+        if (!isAdmin) return;
+        D.sprints[si].tasks.splice(ti, 1);
+        persist();
+        renderAll();
+      }
+
+      /* ── TEAM ── */
+      function editTrTitle(ti) {
+        if (!isAdmin) return;
+        const tr = D.teamRoles[ti];
+        openPanel(
+          "Edit role header",
+          [
+            { id: "name", label: "Name", type: "tx", val: tr.name },
+            {
+              id: "role",
+              label: "Role type",
+              type: "sel",
+              val: tr.role,
+              opts: ["lead", "fe", "be"],
+            },
+          ],
+          () => {
+            D.teamRoles[ti].name = fv("name");
+            D.teamRoles[ti].role = fv("role");
+          },
+        );
+      }
+      function editTrItem(ti, ii) {
+        if (!isAdmin) return;
+        quickEdit("Responsibility", D.teamRoles[ti].items[ii], "ta", (v) => {
+          D.teamRoles[ti].items[ii] = v;
+        });
+      }
+      function addTrItem(ti) {
+        if (!isAdmin) return;
+        D.teamRoles[ti].items.push("New responsibility");
+        persist();
+        renderAll();
+      }
+      function delTrItem(ti, ii) {
+        D.teamRoles[ti].items.splice(ii, 1);
+        persist();
+        renderAll();
+      }
+      function editDod(i) {
+        if (!isAdmin) return;
+        quickEdit("DoD item", D.dod[i], "tx", (v) => {
+          D.dod[i] = v;
+        });
+      }
+      function addDodItem() {
+        if (!isAdmin) return;
+        D.dod.push("New criterion");
+        persist();
+        renderAll();
+      }
+
+      /* ── MEETINGS ── */
+      function editMeetCell(i, f) {
+        if (!isAdmin) return;
+        quickEdit(f, D.meetings[i][f], f === "agenda" ? "ta" : "tx", (v) => {
+          D.meetings[i][f] = v;
+        });
+      }
+      function editMeetFull(i) {
+        if (!isAdmin) return;
+        const m = D.meetings[i];
+        openPanel(
+          "Edit meeting",
+          [
+            { id: "title", label: "Title", type: "tx", val: m.title },
+            { id: "time", label: "Time/date", type: "tx", val: m.time },
+            {
+              id: "agenda",
+              label: "Agenda",
+              type: "ta",
+              val: m.agenda,
+              rows: 4,
+            },
+            {
+              id: "type",
+              label: "Type",
+              type: "sel",
+              val: m.type,
+              opts: ["standup", "review", "mentor"],
+            },
+          ],
+          () => {
+            D.meetings[i] = {
+              title: fv("title"),
+              time: fv("time"),
+              agenda: fv("agenda"),
+              type: fv("type"),
+            };
+          },
+        );
+      }
+      function addMeeting() {
+        if (!isAdmin) return;
+        D.meetings.push({
+          type: "standup",
+          title: "New meeting",
+          time: "TBD",
+          agenda: "Agenda here.",
+        });
+        persist();
+        renderAll();
+      }
+      function editSlack(i) {
+        if (!isAdmin) return;
+        const c = D.slack[i];
+        openPanel(
+          "Edit Slack channel",
+          [
+            { id: "ch", label: "Channel name", type: "tx", val: c.ch },
+            { id: "desc", label: "Description", type: "tx", val: c.desc },
+          ],
+          () => {
+            D.slack[i] = { ch: fv("ch"), desc: fv("desc") };
+          },
+        );
+      }
+      function addSlack() {
+        if (!isAdmin) return;
+        D.slack.push({ ch: "#new-channel", desc: "Channel description" });
+        persist();
+        renderAll();
+      }
+
+      /* ── STACK ── */
+      function editStackCat(key, ci) {
+        if (!isAdmin) return;
+        quickEdit("Category", D[key][ci].cat, "tx", (v) => {
+          D[key][ci].cat = v;
+        });
+      }
+      function addStackCat(key) {
+        if (!isAdmin) return;
+        D[key].push({
+          cat: "New category",
+          items: [{ name: "Item", desc: "Description" }],
+        });
+        persist();
+        renderAll();
+      }
+      function editStackItem(key, ci, ii, f) {
+        if (!isAdmin) return;
+        quickEdit(f, D[key][ci].items[ii][f], "tx", (v) => {
+          D[key][ci].items[ii][f] = v;
+        });
+      }
+      function addStackItem(key, ci) {
+        if (!isAdmin) return;
+        D[key][ci].items.push({ name: "New item", desc: "Description" });
+        persist();
+        renderAll();
+      }
+      function delStackItem(key, ci, ii) {
+        D[key][ci].items.splice(ii, 1);
+        if (!D[key][ci].items.length) D[key].splice(ci, 1);
+        persist();
+        renderAll();
+      }
+      function editIntCell(i, f) {
+        if (!isAdmin) return;
+        quickEdit(f, D.integrations[i][f], "tx", (v) => {
+          D.integrations[i][f] = v;
+        });
+      }
+      function editIntFull(i) {
+        if (!isAdmin) return;
+        const r = D.integrations[i];
+        openPanel(
+          "Edit integration",
+          [
+            { id: "name", label: "Service", type: "tx", val: r.name },
+            { id: "purpose", label: "Purpose", type: "tx", val: r.purpose },
+            { id: "pkg", label: "Package/SDK", type: "tx", val: r.pkg },
+          ],
+          () => {
+            D.integrations[i] = {
+              name: fv("name"),
+              purpose: fv("purpose"),
+              pkg: fv("pkg"),
+            };
+          },
+        );
+      }
+      function addIntegration() {
+        if (!isAdmin) return;
+        D.integrations.push({
+          name: "New service",
+          purpose: "Purpose",
+          pkg: "package",
+        });
+        persist();
+        renderAll();
+      }
+
+      /* ── GITHUB ── */
+      function editGhCell(i, f) {
+        if (!isAdmin) return;
+        quickEdit(f, D.ghSteps[i][f], f === "body" ? "ta" : "tx", (v) => {
+          D.ghSteps[i][f] = v;
+        });
+      }
+      function editGhFull(i) {
+        if (!isAdmin) return;
+        const s = D.ghSteps[i];
+        openPanel(
+          "Edit GitHub step",
+          [
+            { id: "num", label: "Step number", type: "tx", val: s.num },
+            { id: "title", label: "Title", type: "tx", val: s.title },
+            {
+              id: "body",
+              label: "Instructions",
+              type: "ta",
+              val: s.body,
+              rows: 10,
+            },
+          ],
+          () => {
+            D.ghSteps[i] = {
+              num: parseInt(fv("num")) || i + 1,
+              title: fv("title"),
+              body: fv("body"),
+            };
+          },
+        );
+      }
+      function addGhStep() {
+        if (!isAdmin) return;
+        D.ghSteps.push({
+          num: D.ghSteps.length + 1,
+          title: "New step",
+          body: "# Instructions",
+        });
+        persist();
+        renderAll();
+      }
+
+      /* ── TOOLS ── */
+      function editToolCell(ci, ti, f) {
+        if (!isAdmin) return;
+        quickEdit(
+          f,
+          D.toolCats[ci].tools[ti][f],
+          f === "desc" ? "ta" : "tx",
+          (v) => {
+            D.toolCats[ci].tools[ti][f] = v;
+          },
+        );
+      }
+      function editToolFull(ci, ti) {
+        if (!isAdmin) return;
+        const t = D.toolCats[ci].tools[ti];
+        openPanel(
+          "Edit tool",
+          [
+            { id: "icon", label: "Emoji", type: "tx", val: t.icon },
+            { id: "name", label: "Name", type: "tx", val: t.name },
+            {
+              id: "desc",
+              label: "Description",
+              type: "ta",
+              val: t.desc,
+              rows: 3,
+            },
+            { id: "tag", label: "Tag", type: "tx", val: t.tag },
+          ],
+          () => {
+            D.toolCats[ci].tools[ti] = {
+              icon: fv("icon"),
+              name: fv("name"),
+              desc: fv("desc"),
+              tag: fv("tag"),
+            };
+          },
+        );
+      }
+      function addTool(ci) {
+        if (!isAdmin) return;
+        D.toolCats[ci].tools.push({
+          icon: "🔧",
+          name: "New tool",
+          desc: "Description.",
+          tag: "free",
+        });
+        persist();
+        renderAll();
+      }
+      function delTool(ci, ti) {
+        D.toolCats[ci].tools.splice(ti, 1);
+        persist();
+        renderAll();
+      }
+
+      /* ── SRS ── */
+      function editSrsGood(i) {
+        if (!isAdmin) return;
+        quickEdit("SRS strength", D.srsGood[i], "ta", (v) => {
+          D.srsGood[i] = v;
+        });
+      }
+      function addSrsGood() {
+        if (!isAdmin) return;
+        D.srsGood.push("New strength");
+        persist();
+        renderAll();
+      }
+      function editGapCell(i, f) {
+        if (!isAdmin) return;
+        quickEdit(f, D.srsGaps[i][f], "ta", (v) => {
+          D.srsGaps[i][f] = v;
+        });
+      }
+      function editGapFull(i) {
+        if (!isAdmin) return;
+        const g = D.srsGaps[i];
+        openPanel(
+          "Edit SRS gap",
+          [
+            { id: "gap", label: "Gap", type: "tx", val: g.gap },
+            {
+              id: "rec",
+              label: "Recommendation",
+              type: "ta",
+              val: g.rec,
+              rows: 3,
+            },
+          ],
+          () => {
+            D.srsGaps[i] = { gap: fv("gap"), rec: fv("rec") };
+          },
+        );
+      }
+      function addSrsGap() {
+        if (!isAdmin) return;
+        D.srsGaps.push({ gap: "New gap", rec: "Recommendation" });
+        persist();
+        renderAll();
+      }
+      function editMvpCell(i, f) {
+        if (!isAdmin) return;
+        quickEdit(f, D.srsMvp[i][f], "tx", (v) => {
+          D.srsMvp[i][f] = v;
+        });
+      }
+      function editMvpFull(i) {
+        if (!isAdmin) return;
+        const m = D.srsMvp[i];
+        openPanel(
+          "Edit MVP module",
+          [
+            { id: "pri", label: "Priority", type: "tx", val: m.pri },
+            {
+              id: "badge",
+              label: "Badge class",
+              type: "sel",
+              val: m.badge,
+              opts: ["bred", "bgold", "bblue", "bgray", "bteal"],
+            },
+            { id: "name", label: "Module name", type: "tx", val: m.name },
+            { id: "rat", label: "Rationale", type: "ta", val: m.rat, rows: 3 },
+          ],
+          () => {
+            D.srsMvp[i] = {
+              pri: fv("pri"),
+              badge: fv("badge"),
+              name: fv("name"),
+              rat: fv("rat"),
+            };
+          },
+        );
+      }
+      function addSrsMvp() {
+        if (!isAdmin) return;
+        D.srsMvp.push({
+          pri: "P?",
+          badge: "bgray",
+          name: "New module",
+          rat: "Rationale",
+        });
+        persist();
+        renderAll();
+      }
+
+      /* ── GENERIC DELETE ── */
+      function delFrom(key, i) {
+        if (!isAdmin) return;
+        if (!confirm("Delete this item?")) return;
+        D[key].splice(i, 1);
+        persist();
+        renderAll();
+      }
+
+      /* ── ADMIN TOGGLE ── */
+      function toggleAdmin() {
+        if (isAdmin) {
+          isAdmin = false;
+          document.body.classList.remove("admin-mode");
+          el("admBadge").style.display = "none";
+          el("admBtn").classList.remove("on");
+          el("admLbl").textContent = "Admin mode";
+          el("admIcon").className = "ti ti-lock";
+          el("atbar").classList.remove("show");
+          renderAll();
+          toast("Admin mode off");
+        } else {
+          el("loginOverlay").style.display = "flex";
+          el("loginPwd").value = "";
+          el("loginErr").style.display = "none";
+          setTimeout(() => el("loginPwd").focus(), 100);
+        }
+      }
+      function doLogin() {
+        if (el("loginPwd").value === PWD) {
+          isAdmin = true;
+          document.body.classList.add("admin-mode");
+          el("loginOverlay").style.display = "none";
+          el("admBadge").style.display = "flex";
+          el("admBtn").classList.add("on");
+          el("admLbl").textContent = "Exit admin";
+          el("admIcon").className = "ti ti-lock-open";
+          el("atbar").classList.add("show");
+          setTimeout(() => el("atbar").classList.remove("show"), 2000);
+          renderAll();
+        } else {
+          el("loginErr").style.display = "block";
+        }
+      }
+      function closeLogin() {
+        el("loginOverlay").style.display = "none";
+      }
+
+      /* ── EXPORT / IMPORT / RESET ── */
+      function exportData() {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([JSON.stringify(D, null, 2)], { type: "application/json" }),
+        );
+        a.download = "cfs-dashboard-data.json";
+        a.click();
+      }
+      function triggerImport() {
+        el("importFile").click();
+      }
+      function importData(e) {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          try {
+            D = JSON.parse(ev.target.result);
+            persist();
+            renderAll();
+            toast("Imported successfully");
+          } catch {
+            toast("Invalid JSON file");
+          }
+        };
+        r.readAsText(f);
+      }
+      function resetAll() {
+        if (!confirm("Reset ALL data to defaults? Cannot be undone.")) return;
+        D = clone(DEF);
+        persist();
+        renderAll();
+        toast("Reset to defaults");
+      }
+
+      /* ── NAVIGATION ── */
+      const NAV = {
+        overview: "Overview",
+        timeline: "Timeline",
+        milestones: "Milestones",
+        sprints: "Sprints",
+        team: "Team & Roles",
+        meetings: "Meetings",
+        stack: "Tech Stack",
+        github: "GitHub Setup",
+        tools: "Tools",
+        srs: "SRS Notes",
+      };
+      function go(id, btn) {
+        document
+          .querySelectorAll(".sec")
+          .forEach((s) => s.classList.remove("active"));
+        document
+          .querySelectorAll(".ni")
+          .forEach((b) => b.classList.remove("active"));
+        el(id).classList.add("active");
+        if (btn) btn.classList.add("active");
+        el("topTitle").textContent = NAV[id] || id;
+      }
+
+      /* ── TOAST ── */
+      let toastTimer = null;
+      function toast(msg) {
+        const t = el("toast");
+        el("toastMsg").textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
+      }
+
+      renderAll();
+    </script>
+  </body>
+</html>
